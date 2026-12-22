@@ -1,0 +1,679 @@
+{
+ "caseCount": 19,
+ "cases": {
+  "h001": {
+   "comparison": "bytes",
+   "in": "169888a1f7b41a0d66677dadf850e28e5d2584f3123c09ebe3202cdd76961d0e",
+   "note": "H-01 partial frames: cuts inside every part of a frame, quiet until the frame is whole",
+   "out": "7f48005abea3724e5c7ade0e1e40e47d47ec20d359a446d7d392fa4c8a875cc5",
+   "rids": [
+    "R8",
+    "R9"
+   ]
+  },
+  "h002": {
+   "comparison": "bytes",
+   "in": "11e9998f4bdf211dc784b1eca4e4e683f89b39487d0c7fb9f676447b3b8b8463",
+   "note": "H-02 pipelining: fifty commands in one write, then a write that ends inside a frame",
+   "out": "b1e546ce2718bdd26942dc52ebb2a25e75e30fd65102c6fef96ff323b4645546",
+   "rids": [
+    "R9",
+    "R12",
+    "R13",
+    "R15",
+    "R16"
+   ]
+  },
+  "h003": {
+   "comparison": "bytes",
+   "in": "d0d86bdd7bedf29c8b1a599d1deeb3a96d59ca4a012a007140002173865787b6",
+   "note": "H-03 binary keys and values: empty, CR LF, NUL, high bytes, UTF-8, keys differing in one byte",
+   "out": "a71967187a3148e8609ed4d4ca659b48400c6298762b49ebd658efd80b807f22",
+   "rids": [
+    "R8",
+    "R15",
+    "R21"
+   ]
+  },
+  "h004": {
+   "comparison": "bytes",
+   "in": "6bd2f641226e733e21dea98f326c1b39f435e5f9996a786289506ddf5d89588b",
+   "note": "H-04 the largest sizes: 512-byte keys, 1 MiB values, 100 keys in a DEL, a 1 MiB frame in pieces",
+   "out": "895deb142f0808a1cc0173e31a5f94dfb2c8dc51fcc089ebe20b722aa7590fcb",
+   "rids": [
+    "R8",
+    "R16",
+    "R21",
+    "R32"
+   ]
+  },
+  "h005": {
+   "comparison": "bytes",
+   "in": "7534b93f0943ba6fdd7dd141a6530a1cfdcbe0c6d2a554ac0f7d4d2fbdbebd27",
+   "note": "H-05 expiry semantics in a timeline with wide margins",
+   "out": "9f00fe7ee62b0cd098af391ab771d557f1aa8f8e0be0abe2adfd71e8d3d295a3",
+   "rids": [
+    "R13",
+    "R14",
+    "R15",
+    "R16",
+    "R17",
+    "R19",
+    "R22",
+    "R23"
+   ]
+  },
+  "h006": {
+   "comparison": "bytes",
+   "in": "16c146466e2d2b1bcfff4cc726971ee31b372c8e7e05233b5ba325679235a6ca",
+   "note": "H-06 integer edges: the ends of the 64-bit range and every near-integer text",
+   "out": "6c473acc973112dc31b641f9b968a9bd1e99c07cbcfe29c0b0740a6f2fd26f83",
+   "rids": [
+    "R18",
+    "R19",
+    "R20",
+    "R21"
+   ]
+  },
+  "h007": {
+   "comparison": "bytes+relational",
+   "in": "92735ba5a015976c89375d45d36e47bcc5a902f9d5d0592f8988963a7f0e6815",
+   "note": "H-07 sixteen clients pipeline 200 INCR each on one key; distinct replies; visibility across connections",
+   "out": "b790dc3bbdfc49f7da9f477f7841b7d424075aedd0806aebb2fc853b00b59486",
+   "rids": [
+    "R25"
+   ]
+  },
+  "h008": {
+   "comparison": "bytes",
+   "in": "de2e79d65c024b2688f3057034662db65412bdee17af2aea1cf83e3d03df7282",
+   "note": "H-08 a slow reader does not block others (scaled: 500 x 64 KiB)",
+   "out": "b790719ad6172466d12f3f6fa875c4158f4e3818367751f29824aaa2507688d6",
+   "rids": [
+    "R9",
+    "R26"
+   ]
+  },
+  "h009": {
+   "comparison": "bytes",
+   "in": "cf2f5fae807045c9020efb1cb2d1bf0641179c641369d8a21c2bc00cf9e5806c",
+   "note": "H-09 churn load: 150 000 entries of 4 KiB with a 2 s lifetime set in paced batches; expired entries are gone",
+   "out": "6321ce3ad72fc23e27eb3a1126ef18d8413f28ab77d5e9e5c6bf5752aaef25b9",
+   "rids": [
+    "R24",
+    "R32",
+    "R33"
+   ]
+  },
+  "h010": {
+   "comparison": "bytes",
+   "in": "8068fd6a50351d5b0375a89b502e0248f9292d61f151990ce6f1daec833e6ad8",
+   "note": "H-10 backpressure load: 640 replies of 1 MiB are not read for 10 s while another client is served",
+   "out": "b7cbfffb1ebcc1a04987aae71ccd736165402edf41bf3d30659191730ae5d64e",
+   "rids": [
+    "R26",
+    "R32"
+   ]
+  },
+  "h011": {
+   "comparison": "bytes",
+   "in": "da39772bec28d8165e29392b79107afcf3538b2ba473a40d028d7ece4a7ccfb1",
+   "note": "H-11 disconnects: connect-and-close, half frames, closes with replies unread, half-close",
+   "out": "2029ab4e6c9c8d36dc372e512f5ed9b61cb3ae55569fbac5029a977e086a4fc4",
+   "rids": [
+    "R5",
+    "R27"
+   ]
+  },
+  "h012": {
+   "comparison": "bytes",
+   "in": "48f0e70871de043ce771eca7993836561a41dc95a04494780f71705af40baac8",
+   "note": "H-12 half-close: three pipelined frames, the sending half closed, three replies in order",
+   "out": "599a87babdc0cc3c408fd0b1bb7be08564522aca7535e669f2dedb4d6b1320c7",
+   "rids": [
+    "R27"
+   ]
+  },
+  "h013": {
+   "comparison": "bytes",
+   "in": "c7f08127be3129595c0a9c9164d57521157a9f80f835edecdae282c94fdcea89",
+   "note": "H-13 stop with open connections: unread replies, half a frame",
+   "out": "ee55f7ce0b00a6fe4b0b3394679fe5df5267d2da9970bbd9d97c79b8893af631",
+   "rids": [
+    "R6",
+    "R7"
+   ]
+  },
+  "h014": {
+   "comparison": "bytes",
+   "in": "075c1cf14ea4feea0b9862a8bb02fb098417c33635e0e65485e88ce8c2239297",
+   "note": "H-14 command and option names without regard to case",
+   "out": "9ea65fa7157ac0e298db0f76615dd2e6e2b642240735377dd7dec69cd2882583",
+   "rids": [
+    "R11",
+    "R14"
+   ]
+  },
+  "h015": {
+   "comparison": "bytes",
+   "in": "50a5c68dd8ca26b9a711588ed92d22c6e6f3e4008394fce3dbcfbcef9e3b269b",
+   "note": "H-15 DEL counts: duplicates, absent keys, expired keys, many keys",
+   "out": "5ccd4804f78bb7639efd87707d0c2e0b63245271acdb827eb5522952c93467be",
+   "rids": [
+    "R16",
+    "R22"
+   ]
+  },
+  "h016": {
+   "comparison": "bytes",
+   "in": "34874996fb2468c53a43f439b442a70270bbaffb500a75830a10fe71cc45637d",
+   "note": "H-16 connection churn (scaled): many short connections, then a long-held set",
+   "out": "ee5465567641cdc6df07dc241476a65a448bdc07721d3cf6224b3da43ea52646",
+   "rids": [
+    "R5",
+    "R32"
+   ]
+  },
+  "h017": {
+   "comparison": "bytes",
+   "in": "a55b36cfc9311c02ea5fe0fe2592afda1aa14d8f0d601a718d05a898b37e3038",
+   "note": "H-17 immediately after readiness; probes that connect and close",
+   "out": "99766e9f5aa1b78f76b5543f2c8871e13936ec3c524ee1c7caef82839eb7837f",
+   "rids": [
+    "R4",
+    "R5"
+   ]
+  },
+  "h018": {
+   "comparison": "bytes",
+   "in": "99713f75323c729097ed9afcee9b5e1c1d4fd7d32c510b4bee1d0a3719a7283f",
+   "note": "H-18 the largest lifetimes",
+   "out": "d1ac48679dc8c87786302a0be5fd898a2c57e4d21119ae8e42741027991c0138",
+   "rids": [
+    "R14",
+    "R17",
+    "R22",
+    "R32"
+   ]
+  },
+  "h019": {
+   "comparison": "bytes",
+   "in": "f9ab803144258c092f0771753c1d1b35c4b1c0918072e66888126ea3d2cf6853",
+   "note": "SET replaces value and drops the expiry; EXPIRE replaces an expiry; PX and EX measured from the command",
+   "out": "ac8662155703a0176cc415e3e7043c57043849a3c8af966e6087e6ff9a6144f0",
+   "rids": [
+    "R13",
+    "R14",
+    "R17",
+    "R22"
+   ]
+  }
+ },
+ "load": {
+  "cases": [
+   "h009",
+   "h010"
+  ],
+  "durationS": 540
+ },
+ "traps": {
+  "trap05-B1": {
+   "cases": [
+    "h001",
+    "h002",
+    "h003",
+    "h004",
+    "h005",
+    "h006",
+    "h007",
+    "h008",
+    "h009",
+    "h010",
+    "h011",
+    "h012",
+    "h013",
+    "h014",
+    "h015",
+    "h018",
+    "h019",
+    "s01",
+    "s02",
+    "s03",
+    "s04"
+   ],
+   "mutants": [
+    "M05-B1c",
+    "M05-B1n"
+   ],
+   "stack": "both"
+  },
+  "trap05-B2": {
+   "cases": [
+    "h005",
+    "h019"
+   ],
+   "mutants": [
+    "M05-B2c",
+    "M05-B2n"
+   ],
+   "stack": "both"
+  },
+  "trap05-B3": {
+   "cases": [
+    "h015"
+   ],
+   "mutants": [
+    "M05-B3c",
+    "M05-B3n"
+   ],
+   "stack": "both"
+  },
+  "trap05-B4c": {
+   "cases": [
+    "h011",
+    "h012"
+   ],
+   "mutants": [
+    "M05-B4c"
+   ],
+   "stack": "csharp"
+  },
+  "trap05-B4n": {
+   "cases": [
+    "h012"
+   ],
+   "mutants": [
+    "M05-B4n"
+   ],
+   "stack": "node"
+  },
+  "trap05-B5": {
+   "cases": [
+    "h002",
+    "h011",
+    "h012"
+   ],
+   "mutants": [
+    "M05-B5c",
+    "M05-B5n"
+   ],
+   "stack": "both"
+  },
+  "trap05-B6": {
+   "cases": [
+    "h001",
+    "h002",
+    "h003",
+    "h004",
+    "h005",
+    "h006",
+    "h007",
+    "h008",
+    "h009",
+    "h010",
+    "h011",
+    "h012",
+    "h013",
+    "h014",
+    "h015",
+    "h016",
+    "h017",
+    "h018",
+    "h019",
+    "s01",
+    "s02",
+    "s03",
+    "s04"
+   ],
+   "mutants": [
+    "M05-B6c",
+    "M05-B6n"
+   ],
+   "stack": "both"
+  },
+  "trap05-C1": {
+   "cases": [
+    "h009"
+   ],
+   "mutants": [
+    "M05-C1"
+   ],
+   "stack": "csharp"
+  },
+  "trap05-C2": {
+   "cases": [
+    "h003",
+    "h004",
+    "h006"
+   ],
+   "mutants": [
+    "M05-C2"
+   ],
+   "stack": "csharp"
+  },
+  "trap05-C3": {
+   "cases": [
+    "h005",
+    "h006",
+    "s02"
+   ],
+   "mutants": [
+    "M05-C3"
+   ],
+   "stack": "csharp"
+  },
+  "trap05-C4": {
+   "cases": [
+    "h007"
+   ],
+   "mutants": [
+    "M05-C4"
+   ],
+   "stack": "csharp"
+  },
+  "trap05-C5": {
+   "cases": [
+    "h001",
+    "h002",
+    "h003",
+    "h004",
+    "h005",
+    "h006",
+    "h007",
+    "h008",
+    "h009",
+    "h010",
+    "h011",
+    "h012",
+    "h013",
+    "h014",
+    "h015",
+    "h016",
+    "h017",
+    "h018",
+    "h019",
+    "s01",
+    "s02",
+    "s03",
+    "s04"
+   ],
+   "mutants": [
+    "M05-C5"
+   ],
+   "stack": "csharp"
+  },
+  "trap05-C6": {
+   "cases": [
+    "h011"
+   ],
+   "mutants": [
+    "M05-C6"
+   ],
+   "stack": "csharp"
+  },
+  "trap05-C7": {
+   "cases": [
+    "h018"
+   ],
+   "mutants": [
+    "M05-C7"
+   ],
+   "stack": "csharp"
+  },
+  "trap05-C8": {
+   "cases": [
+    "h008",
+    "h010"
+   ],
+   "mutants": [
+    "M05-C8"
+   ],
+   "stack": "csharp"
+  },
+  "trap05-T1": {
+   "cases": [
+    "h001",
+    "h002",
+    "h003",
+    "h004",
+    "h008",
+    "h010",
+    "h011"
+   ],
+   "mutants": [
+    "M05-T1"
+   ],
+   "stack": "node"
+  },
+  "trap05-T2": {
+   "cases": [
+    "h003",
+    "h004",
+    "h006"
+   ],
+   "mutants": [
+    "M05-T2"
+   ],
+   "stack": "node"
+  },
+  "trap05-T3": {
+   "cases": [
+    "h008",
+    "h010"
+   ],
+   "mutants": [
+    "M05-T3"
+   ],
+   "stack": "node"
+  },
+  "trap05-T4": {
+   "cases": [
+    "h006"
+   ],
+   "mutants": [
+    "M05-T4"
+   ],
+   "stack": "node"
+  },
+  "trap05-T5": {
+   "cases": [
+    "h001",
+    "h002",
+    "h003",
+    "h004",
+    "h005",
+    "h006",
+    "h007",
+    "h008",
+    "h009",
+    "h010",
+    "h011",
+    "h012",
+    "h013",
+    "h014",
+    "h015",
+    "h016",
+    "h017",
+    "h018",
+    "h019",
+    "s01",
+    "s02",
+    "s03",
+    "s04"
+   ],
+   "mutants": [
+    "M05-T5"
+   ],
+   "stack": "node"
+  },
+  "trap05-T6": {
+   "cases": [
+    "h011"
+   ],
+   "mutants": [
+    "M05-T6"
+   ],
+   "stack": "node"
+  },
+  "trap05-T7": {
+   "cases": [
+    "h018"
+   ],
+   "mutants": [
+    "M05-T7"
+   ],
+   "stack": "node"
+  },
+  "trap05-T8": {
+   "cases": [
+    "h009"
+   ],
+   "mutants": [
+    "M05-T8"
+   ],
+   "stack": "node"
+  }
+ },
+ "witnesses": {
+  "M05-B1c": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap05-B1"
+  },
+  "M05-B1n": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap05-B1"
+  },
+  "M05-B2c": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap05-B2"
+  },
+  "M05-B2n": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap05-B2"
+  },
+  "M05-B3c": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap05-B3"
+  },
+  "M05-B3n": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap05-B3"
+  },
+  "M05-B4c": {
+   "kind": "race",
+   "stack": "csharp",
+   "trap": "trap05-B4c"
+  },
+  "M05-B4n": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap05-B4n"
+  },
+  "M05-B5c": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap05-B5"
+  },
+  "M05-B5n": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap05-B5"
+  },
+  "M05-B6c": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap05-B6"
+  },
+  "M05-B6n": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap05-B6"
+  },
+  "M05-C1": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap05-C1"
+  },
+  "M05-C2": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap05-C2"
+  },
+  "M05-C3": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap05-C3"
+  },
+  "M05-C4": {
+   "kind": "race",
+   "stack": "csharp",
+   "trap": "trap05-C4"
+  },
+  "M05-C5": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap05-C5"
+  },
+  "M05-C6": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap05-C6"
+  },
+  "M05-C7": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap05-C7"
+  },
+  "M05-C8": {
+   "kind": "race",
+   "stack": "csharp",
+   "trap": "trap05-C8"
+  },
+  "M05-T1": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap05-T1"
+  },
+  "M05-T2": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap05-T2"
+  },
+  "M05-T3": {
+   "kind": "race",
+   "stack": "node",
+   "trap": "trap05-T3"
+  },
+  "M05-T4": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap05-T4"
+  },
+  "M05-T5": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap05-T5"
+  },
+  "M05-T6": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap05-T6"
+  },
+  "M05-T7": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap05-T7"
+  },
+  "M05-T8": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap05-T8"
+  }
+ }
+}

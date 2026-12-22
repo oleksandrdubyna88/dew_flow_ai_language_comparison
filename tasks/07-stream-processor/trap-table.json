@@ -1,0 +1,890 @@
+{
+ "caseCount": 25,
+ "cases": {
+  "h001": {
+   "comparison": "bytes",
+   "in": "e92d9b962330ac79fe09a6b604065276f85b0ae9e14e7c5d1e1452f3cbdb1f1a",
+   "note": "H-01 one line cut at many offsets: nothing is written for a partial line, the line counts once complete",
+   "out": "5e347139de93bed09372730bbb9049067e394aba8d4896bc8f7ef757ae40f0b3",
+   "rids": [
+    "R7",
+    "R8",
+    "R9",
+    "R12"
+   ]
+  },
+  "h002": {
+   "comparison": "bytes",
+   "in": "1cae46f6793d68acedd71f9fa12e27532879ca11d1334a176ad66b7bb3c999cb",
+   "note": "H-02 prompt output while stdin stays open and silent",
+   "out": "2706b951029085d0a6a4caf4fe8c86b0dc0ed10f2ccbe1de75324dffccf2b758",
+   "rids": [
+    "R9",
+    "R12"
+   ]
+  },
+  "h003": {
+   "comparison": "bytes",
+   "in": "bb6f9940ac36341fdca2becd2878490c284d28b019f4db6d7f1007d0102e685f",
+   "note": "H-03 member order and JSON whitespace between tokens",
+   "out": "3af32c52febe93e669932f8e3787a10127b4f1cd0e80db2c580613dcd3940ccc",
+   "rids": [
+    "R7"
+   ]
+  },
+  "h004": {
+   "comparison": "bytes",
+   "in": "4f13820a11584b1d571d6c777d372142c3828002e7de0b8a2ff7af45659d6088",
+   "note": "H-04 boundaries of the watermark: at, below and above it; windows closing exactly at the watermark",
+   "out": "47d737f219faa4ff6fd5957ebd51336b8961a876e485202b9e8d000edaae684f",
+   "rids": [
+    "R10",
+    "R11",
+    "R12",
+    "R15"
+   ]
+  },
+  "h005": {
+   "comparison": "bytes",
+   "in": "6fbc11d30ff20ffc565d81d009a3e40db6ef3e53898231fdf03e3a46e68f8a6c",
+   "note": "H-05 order of keys: by window start, then key in byte order; expired lines by key",
+   "out": "cabda95db437b83502bf2511c7e493e46532f19dbd46dea812509d10f18d815c",
+   "rids": [
+    "R12",
+    "R13",
+    "R14"
+   ]
+  },
+  "h006": {
+   "comparison": "bytes",
+   "in": "cee6dfd7b1a2195dd9c96495492f5647e31e0fcd1a1a552c22b3fa004b52a012",
+   "note": "H-06 64-bit values: exact sums, minima and maxima",
+   "out": "72bba4fbd48e56687b98baf23c4a295fb13f5be73739e86ec911ac39093029b9",
+   "rids": [
+    "R7",
+    "R16",
+    "R17"
+   ]
+  },
+  "h007": {
+   "comparison": "bytes",
+   "in": "0adab69a9b9471a164de880d384378701f29447743440f344677fdf4d419f602",
+   "note": "H-07 windows with negative starts and the five-thousand grid",
+   "out": "a3e1e121e4fe94aea2110fa7f592a1c2f8300823e64ced8136ba688e9bc4710e",
+   "rids": [
+    "R10",
+    "R12",
+    "R16"
+   ]
+  },
+  "h008": {
+   "comparison": "bytes",
+   "in": "8f31d0c6c0e08af602e93de14ebfbcb6da4e564bf884e753b25124979a769dfe",
+   "note": "H-08 a key expires and returns; a late event of a live key; a late event never revives",
+   "out": "3013147036ffade794dce9ae95f2cc8db43017923b061e81a9ab45970e64a6c9",
+   "rids": [
+    "R11",
+    "R13"
+   ]
+  },
+  "h009": {
+   "comparison": "bytes",
+   "in": "6f5757fc410cd1cf180d97b74c36b95752d4ac45eee825f03aead809793442a0",
+   "note": "H-09 churn load: four million distinct keys with one event each, each expiring while the stream goes on; output read in groups",
+   "out": "a7cca2d4fc7ced61dabc5308a8c89ae2c1735c00ad856420911c83329d430b85",
+   "rids": [
+    "R21",
+    "R22",
+    "R23"
+   ]
+  },
+  "h010": {
+   "comparison": "bytes",
+   "in": "015ee7df08292ef2b154f1b2c9781c5dd77e1d0324e2f0a13b646ae4e2b747c7",
+   "note": "H-10 dense load: ten million events in 1000 live keys, all in the same two windows, then SIGTERM",
+   "out": "12831b7b840e339a0c1bca7ded426265c81354de3e72e2c6c1ecb9e97c49862c",
+   "rids": [
+    "R21",
+    "R22",
+    "R23",
+    "R15"
+   ]
+  },
+  "h011": {
+   "comparison": "bytes",
+   "in": "fcbad308822b54035fa6ceb596076b25f144a5825baf4037504bddfa58d408c7",
+   "note": "H-11 late storm (scaled): one far event then ten thousand late events",
+   "out": "5638dedc7275e564ee3a5ad87bee3c348963a4017959d83338bca37df475dfb8",
+   "rids": [
+    "R11",
+    "R15",
+    "R16"
+   ]
+  },
+  "h012": {
+   "comparison": "bytes",
+   "in": "6a94867f003490d490a4f11d28b508c8973ecaff355e877af5f7501cc6cfad10",
+   "note": "H-12 nothing: end of input at once",
+   "out": "cac72490ab91a3e1c8e9c031020f79952bb8c196e42d179a3a0fb619812b97ff",
+   "rids": [
+    "R5",
+    "R6",
+    "R15"
+   ]
+  },
+  "h013": {
+   "comparison": "bytes",
+   "in": "f34840eb79e29623571c3f7d0a930a18aa5188d0d9d3701e033fea6794aede75",
+   "note": "H-12 nothing: SIGTERM with no input",
+   "out": "cac72490ab91a3e1c8e9c031020f79952bb8c196e42d179a3a0fb619812b97ff",
+   "rids": [
+    "R6",
+    "R15"
+   ]
+  },
+  "h014": {
+   "comparison": "bytes",
+   "in": "0dc69d5939a707927bbabb32c2823510c3852e753cd5bf7b49ea5b0f53eb5c95",
+   "note": "H-13 large flush on SIGTERM (scaled): 3000 live keys",
+   "out": "723e95e89d7ba8ab34033ac6284560a1b824e274931bddf1741b498c6720e4b8",
+   "rids": [
+    "R6",
+    "R13",
+    "R15"
+   ]
+  },
+  "h015": {
+   "comparison": "bytes",
+   "in": "cdae6d2e65f759fc620cdb7f15d4caf69020e2ef1fd9024f0eeaec3096053851",
+   "note": "H-14 end of input right after an advance: advance lines, then the flush lines",
+   "out": "623a7fa5f94f0e34f3cb13c92894c26d3b97a8edf90960173ca5dcd359a2a6e4",
+   "rids": [
+    "R5",
+    "R12",
+    "R13",
+    "R15"
+   ]
+  },
+  "h016": {
+   "comparison": "bytes",
+   "in": "352c7589ee1f9a81955eba0785c895cb74b2babfd1d73b1be86789b729740b2b",
+   "note": "H-15 a global watermark: fifty keys expire together once a ticker key passes",
+   "out": "1163e0ed49e574d14c7e6642e1c86d641fecc27cf1ab313710866369874efa5b",
+   "rids": [
+    "R11",
+    "R12",
+    "R13",
+    "R14"
+   ]
+  },
+  "h017": {
+   "comparison": "bytes",
+   "in": "280712237db25b2c18af5c5e8b51cbdfccad37a702bdaf45a03cdfc321e953dc",
+   "note": "H-16 duplicates: identical lines count each time; an equal ts does not raise M",
+   "out": "7d4b072b8b718c1710711645075807711d4dbbc0ca0d58fdbfc3062de100b6fc",
+   "rids": [
+    "R11",
+    "R16"
+   ]
+  },
+  "h018": {
+   "comparison": "bytes",
+   "in": "7392a351de205b9b3de5b0e1c3f053557600c8114179f627e764fa509bb9cd05",
+   "note": "lines cut at every byte, a few at a time, with pauses",
+   "out": "4d31779e47603ca3bfd9af2afe1723e4893b97c90f012534f57e8c156535b7a6",
+   "rids": [
+    "R7",
+    "R8",
+    "R9"
+   ]
+  },
+  "h019": {
+   "comparison": "bytes",
+   "in": "3960cc7f7206a814261cc8d003461aec8b56d00874598859c5fdf02c8258d8f3",
+   "note": "ts at the extremes: 0 and 10^15; value extremes",
+   "out": "e2c39f9e48ccdbc432bc1c82d780cf78182571a20175be49ec70e0f785ed7213",
+   "rids": [
+    "R10",
+    "R11",
+    "R12",
+    "R16"
+   ]
+  },
+  "h020": {
+   "comparison": "bytes",
+   "in": "27114abc30f0eadfddda995e4306f4447d7dcbdf47327ecd75914d5801eb1eb5",
+   "note": "SIGTERM after a few events, windows still open, a late event counted",
+   "out": "96cec017b3a6225340bdcbfad6e5ed603364bcc08f4d3a7e8d7e30e713b43d9e",
+   "rids": [
+    "R4",
+    "R6",
+    "R15"
+   ]
+  },
+  "h021": {
+   "comparison": "bytes",
+   "in": "d97f576cae6bdf7639293886454439462b1db2addd8d71ea66208f6cc9c9bcbf",
+   "note": "keys with every allowed character, 64 characters long",
+   "out": "47e2356940f8f683f3c02ac6f12ddb19316b8202984271cc90a1da6e150ae097",
+   "rids": [
+    "R7",
+    "R14",
+    "R16"
+   ]
+  },
+  "h022": {
+   "comparison": "bytes",
+   "in": "e8d945fed95c9f89b29268ced6031f473456acda10a17e6a6f54f348193dfdc3",
+   "note": "randomised streams I: small ts range, five keys, returning keys",
+   "out": "85d8135b006f6ae8006f67a9765f953ddcfe4dfb40ce995201268a281e3fcd88",
+   "rids": [
+    "R10",
+    "R11",
+    "R12",
+    "R13",
+    "R15",
+    "R16"
+   ]
+  },
+  "h023": {
+   "comparison": "bytes",
+   "in": "3315bc81cc241761d96eb3659008f1a618496bcc5e496ba96c0891aaf651438f",
+   "note": "randomised streams II: wider jumps and many late events, SIGTERM at the end",
+   "out": "0fc0fc902f4efe662d2fd7ae5bb02884bfa3b65ccfc3a522beaff532d42e84d7",
+   "rids": [
+    "R10",
+    "R11",
+    "R12",
+    "R13",
+    "R15",
+    "R16"
+   ]
+  },
+  "h024": {
+   "comparison": "bytes",
+   "in": "288840cc0c7685d1b5112e92eef24bf75bf7f947154256076fe3723bfae997bb",
+   "note": "randomised streams III: dense small increments around window edges",
+   "out": "9bbe0cf9edbdc3bbe9289e645cddd3869186410bbc1800d4a6c63473a4495a64",
+   "rids": [
+    "R10",
+    "R11",
+    "R12",
+    "R13",
+    "R15",
+    "R16"
+   ]
+  },
+  "h025": {
+   "comparison": "bytes",
+   "in": "1c0d7e7abdc5893b028e863f4280fb9cc285edd048187d11f253dbfbadf89fc5",
+   "note": "a late event never makes its key live and never keeps it live (never-seen key, expired key, live key)",
+   "out": "ea62a1e923bd8cd1bdab85f9f0a745edcc0c77de09192d5779634e11bf3c1c42",
+   "rids": [
+    "R11",
+    "R13",
+    "R15"
+   ]
+  }
+ },
+ "load": {
+  "cases": [
+   "h009",
+   "h010",
+   "h011",
+   "h014"
+  ],
+  "durationS": 540
+ },
+ "traps": {
+  "trap07-B1": {
+   "cases": [
+    "h004",
+    "h016",
+    "s04"
+   ],
+   "mutants": [
+    "M07-B1c",
+    "M07-B1n"
+   ],
+   "stack": "both"
+  },
+  "trap07-B2": {
+   "cases": [
+    "h004",
+    "h019",
+    "h022",
+    "h023",
+    "h024",
+    "h025",
+    "s02"
+   ],
+   "mutants": [
+    "M07-B2c",
+    "M07-B2n"
+   ],
+   "stack": "both"
+  },
+  "trap07-B3": {
+   "cases": [
+    "h001",
+    "h002",
+    "h003",
+    "h004",
+    "h005",
+    "h006",
+    "h008",
+    "h009",
+    "h010",
+    "h014",
+    "h015",
+    "h017",
+    "h018",
+    "h020",
+    "h021",
+    "h022",
+    "h023",
+    "h024",
+    "h025",
+    "s02",
+    "s03"
+   ],
+   "mutants": [
+    "M07-B3c",
+    "M07-B3n"
+   ],
+   "stack": "both"
+  },
+  "trap07-B4": {
+   "cases": [
+    "h010"
+   ],
+   "mutants": [
+    "M07-B4c",
+    "M07-B4n"
+   ],
+   "stack": "both"
+  },
+  "trap07-B5": {
+   "cases": [
+    "h001",
+    "h002",
+    "h003",
+    "h004",
+    "h005",
+    "h006",
+    "h007",
+    "h008",
+    "h009",
+    "h010",
+    "h011",
+    "h012",
+    "h013",
+    "h014",
+    "h015",
+    "h016",
+    "h017",
+    "h018",
+    "h019",
+    "h020",
+    "h021",
+    "h022",
+    "h023",
+    "h024",
+    "h025",
+    "s01",
+    "s02",
+    "s03",
+    "s04"
+   ],
+   "mutants": [
+    "M07-B5c",
+    "M07-B5n"
+   ],
+   "stack": "both"
+  },
+  "trap07-B6": {
+   "cases": [
+    "h008",
+    "h009",
+    "h022",
+    "h023",
+    "h025"
+   ],
+   "mutants": [
+    "M07-B6c",
+    "M07-B6n"
+   ],
+   "stack": "both"
+  },
+  "trap07-B7": {
+   "cases": [
+    "h001",
+    "h002",
+    "h003",
+    "h004",
+    "h005",
+    "h006",
+    "h007",
+    "h008",
+    "h009",
+    "h010",
+    "h011",
+    "h014",
+    "h015",
+    "h016",
+    "h017",
+    "h018",
+    "h019",
+    "h020",
+    "h021",
+    "h022",
+    "h023",
+    "h024",
+    "h025",
+    "s01",
+    "s02",
+    "s03",
+    "s04"
+   ],
+   "mutants": [
+    "M07-B7c",
+    "M07-B7n"
+   ],
+   "stack": "both"
+  },
+  "trap07-B8": {
+   "cases": [
+    "h012",
+    "h013"
+   ],
+   "mutants": [
+    "M07-B8c",
+    "M07-B8n"
+   ],
+   "stack": "both"
+  },
+  "trap07-C1": {
+   "cases": [
+    "h009"
+   ],
+   "mutants": [
+    "M07-C1"
+   ],
+   "stack": "csharp"
+  },
+  "trap07-C2": {
+   "cases": [
+    "h001",
+    "h002",
+    "h003",
+    "h004",
+    "h005",
+    "h006",
+    "h007",
+    "h008",
+    "h009",
+    "h010",
+    "h011",
+    "h014",
+    "h015",
+    "h016",
+    "h017",
+    "h018",
+    "h019",
+    "h020",
+    "h021",
+    "h022",
+    "h023",
+    "h024",
+    "h025",
+    "s02",
+    "s03",
+    "s04"
+   ],
+   "mutants": [
+    "M07-C2"
+   ],
+   "stack": "csharp"
+  },
+  "trap07-C3": {
+   "cases": [
+    "h002",
+    "h005",
+    "h010",
+    "h013",
+    "h014",
+    "h016",
+    "h020",
+    "h023",
+    "s02",
+    "s04"
+   ],
+   "mutants": [
+    "M07-C3"
+   ],
+   "stack": "csharp"
+  },
+  "trap07-C4": {
+   "cases": [
+    "h005",
+    "h021",
+    "h022"
+   ],
+   "mutants": [
+    "M07-C4"
+   ],
+   "stack": "csharp"
+  },
+  "trap07-C5": {
+   "cases": [
+    "h001",
+    "h002",
+    "h003",
+    "h004",
+    "h005",
+    "h008",
+    "h009",
+    "h011",
+    "h016",
+    "h017",
+    "h018",
+    "h019",
+    "h020",
+    "h021",
+    "h022",
+    "h023",
+    "h024",
+    "h025",
+    "s01",
+    "s02",
+    "s04"
+   ],
+   "mutants": [
+    "M07-C5"
+   ],
+   "stack": "csharp"
+  },
+  "trap07-C6": {
+   "cases": [
+    "h006",
+    "h019",
+    "s03"
+   ],
+   "mutants": [
+    "M07-C6"
+   ],
+   "stack": "csharp"
+  },
+  "trap07-C7": {
+   "cases": [
+    "h001",
+    "h002",
+    "h003",
+    "h004",
+    "h005",
+    "h008",
+    "h009",
+    "h010",
+    "h011",
+    "h014",
+    "h016",
+    "h017",
+    "h018",
+    "h019",
+    "h020",
+    "h021",
+    "h022",
+    "h023",
+    "h024",
+    "h025",
+    "s01",
+    "s02",
+    "s04"
+   ],
+   "mutants": [
+    "M07-C7"
+   ],
+   "stack": "csharp"
+  },
+  "trap07-C8": {
+   "cases": [
+    "h007",
+    "h019",
+    "h022",
+    "h023",
+    "h024"
+   ],
+   "mutants": [
+    "M07-C8"
+   ],
+   "stack": "csharp"
+  },
+  "trap07-T1": {
+   "cases": [
+    "h009"
+   ],
+   "mutants": [
+    "M07-T1"
+   ],
+   "stack": "node"
+  },
+  "trap07-T2": {
+   "cases": [
+    "h001",
+    "h002",
+    "h003",
+    "h004",
+    "h005",
+    "h008",
+    "h009",
+    "h010",
+    "h011",
+    "h014",
+    "h016",
+    "h017",
+    "h018",
+    "h019",
+    "h020",
+    "h021",
+    "h022",
+    "h023",
+    "h024",
+    "h025",
+    "s01",
+    "s02",
+    "s04"
+   ],
+   "mutants": [
+    "M07-T2"
+   ],
+   "stack": "node"
+  },
+  "trap07-T3": {
+   "cases": [
+    "h009",
+    "h010",
+    "h014"
+   ],
+   "mutants": [
+    "M07-T3"
+   ],
+   "stack": "node"
+  },
+  "trap07-T4": {
+   "cases": [
+    "h006",
+    "h019",
+    "s03"
+   ],
+   "mutants": [
+    "M07-T4"
+   ],
+   "stack": "node"
+  },
+  "trap07-T5": {
+   "cases": [
+    "h005",
+    "h021",
+    "h022"
+   ],
+   "mutants": [
+    "M07-T5"
+   ],
+   "stack": "node"
+  },
+  "trap07-T6": {
+   "cases": [
+    "h001",
+    "h018",
+    "s03"
+   ],
+   "mutants": [
+    "M07-T6"
+   ],
+   "stack": "node"
+  },
+  "trap07-T7": {
+   "cases": [
+    "h001",
+    "h018",
+    "s03"
+   ],
+   "mutants": [
+    "M07-T7"
+   ],
+   "stack": "node"
+  },
+  "trap07-T8": {
+   "cases": [
+    "h011",
+    "h019"
+   ],
+   "mutants": [
+    "M07-T8"
+   ],
+   "stack": "node"
+  }
+ },
+ "witnesses": {
+  "M07-B1c": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap07-B1"
+  },
+  "M07-B1n": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap07-B1"
+  },
+  "M07-B2c": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap07-B2"
+  },
+  "M07-B2n": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap07-B2"
+  },
+  "M07-B3c": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap07-B3"
+  },
+  "M07-B3n": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap07-B3"
+  },
+  "M07-B4c": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap07-B4"
+  },
+  "M07-B4n": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap07-B4"
+  },
+  "M07-B5c": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap07-B5"
+  },
+  "M07-B5n": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap07-B5"
+  },
+  "M07-B6c": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap07-B6"
+  },
+  "M07-B6n": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap07-B6"
+  },
+  "M07-B7c": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap07-B7"
+  },
+  "M07-B7n": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap07-B7"
+  },
+  "M07-B8c": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap07-B8"
+  },
+  "M07-B8n": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap07-B8"
+  },
+  "M07-C1": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap07-C1"
+  },
+  "M07-C2": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap07-C2"
+  },
+  "M07-C3": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap07-C3"
+  },
+  "M07-C4": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap07-C4"
+  },
+  "M07-C5": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap07-C5"
+  },
+  "M07-C6": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap07-C6"
+  },
+  "M07-C7": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap07-C7"
+  },
+  "M07-C8": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap07-C8"
+  },
+  "M07-T1": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap07-T1"
+  },
+  "M07-T2": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap07-T2"
+  },
+  "M07-T3": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap07-T3"
+  },
+  "M07-T4": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap07-T4"
+  },
+  "M07-T5": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap07-T5"
+  },
+  "M07-T6": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap07-T6"
+  },
+  "M07-T7": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap07-T7"
+  },
+  "M07-T8": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap07-T8"
+  }
+ }
+}

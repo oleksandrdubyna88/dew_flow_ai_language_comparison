@@ -1,0 +1,1259 @@
+{
+ "caseCount": 32,
+ "cases": {
+  "h001": {
+   "comparison": "json",
+   "in": "40e73ecde459cc4cfcd3eef61a83611bd720be200c8a3c2216985d5e9daea3fa",
+   "note": "H-01 registration: every field absent / null / of another type -> 422 <field> is invalid, nothing created",
+   "out": "218cb1073dd549c37e328d098f86885cb0262f743a830f1778ba853e48b56341",
+   "rids": [
+    "R4",
+    "R23",
+    "R24",
+    "R25"
+   ]
+  },
+  "h002": {
+   "comparison": "json",
+   "in": "b4ae4f3b5dd7e1811a66bd5e37a3e91f083118fe336bd9227df5924f108473e9",
+   "note": "H-01 registration: lengths and character sets at their bounds",
+   "out": "5fb0ca43b19638e67f3bf3df5f2ddaf0ee653324234b1dc0d257102c0e53e9a0",
+   "rids": [
+    "R2",
+    "R4",
+    "R23",
+    "R25"
+   ]
+  },
+  "h003": {
+   "comparison": "json",
+   "in": "8ad9fde5fd068518017146413254878d6fefc9ebcc48c96d7487c39b00242f03",
+   "note": "H-01 registration: precedence invalid (username, email, password) before taken (username, email)",
+   "out": "9abdb978fa856aaa28c7551123dcc37d882ffccf18d1cfd97c20816ac6430d93",
+   "rids": [
+    "R4",
+    "R23",
+    "R24"
+   ]
+  },
+  "h004": {
+   "comparison": "json",
+   "in": "a45fc8369ccc32a993cb4943b48cd93ba04416a69d9c64463069553fe500af7c",
+   "note": "H-02 exactness: Ann and ann, a@x.io and A@x.io are different",
+   "out": "2de7482cd4326a588efb1cbbb8a7a240def1c83105995dd3f1c7ff2d49cd2754",
+   "rids": [
+    "R2",
+    "R4",
+    "R29",
+    "R35",
+    "R26"
+   ]
+  },
+  "h005": {
+   "comparison": "json",
+   "in": "04440e57479e01d5c272a038538701cd81fdbd1197989b6477d557e3da1e73b9",
+   "note": "H-03 tokens built by the test: valid and invalid forms of the three parts",
+   "out": "c44c753557bc67c3f10817616c9b35a4287bcea56672e16eb42068016bfa9e83",
+   "rids": [
+    "R6",
+    "R7",
+    "R8",
+    "R23",
+    "R27"
+   ]
+  },
+  "h006": {
+   "comparison": "json",
+   "in": "99f04454b59148722f92c3fbfab02523665011ace2c405798431f2d758f68854",
+   "note": "H-03 Authorization header forms",
+   "out": "214cb0a6ead40d1297319d4c9f68f25ff28d6f76573529b71a602c43d73f11d4",
+   "rids": [
+    "R8",
+    "R23"
+   ]
+  },
+  "h007": {
+   "comparison": "json+relational",
+   "in": "0f2f6e5b474b9f4dcfcc3c2a85d9d907243d150cd34944d7b7ab8d8fb01cd8a6",
+   "note": "H-04 token lifetime: TOKEN_TTL_SECONDS 24, accepted early, rejected after, a fresh login works",
+   "out": "fbfc5b4126e075f2b9ea5da26801b74cf3839993073b188f782d8aca2e378c68",
+   "rids": [
+    "R6",
+    "R7",
+    "R17"
+   ]
+  },
+  "h008": {
+   "comparison": "json",
+   "in": "380e26bf7d3149b02b9cded3876ffca36b00af7f6dc483b46424430d237e8eb7",
+   "note": "H-04 token lifetime of one day: a token issued now is valid a second later; one built with exp in the far future is valid",
+   "out": "c33f8d36a275c5a7251e9f0eefe052478d45d518b218b418cb4cf431e0deb8d8",
+   "rids": [
+    "R6",
+    "R7",
+    "R17"
+   ]
+  },
+  "h009": {
+   "comparison": "json+relational",
+   "in": "8166ebf6d4b833103e66280b0f2b972393f9c196a828508ee674f4126412fbf0",
+   "note": "H-05 time form, TZ=Europe/Berlin",
+   "out": "2fa289ab167f92adbe449e6dfc678add7b91ddf0c9eb9c6fc61bcc20b7626c45",
+   "rids": [
+    "R3",
+    "R10",
+    "R13",
+    "R17",
+    "R33"
+   ]
+  },
+  "h010": {
+   "comparison": "json+relational",
+   "in": "1d9c651471a592e11f067b531ebb1e9e3ab44af656fafdffa40ee2a89d4f7c49",
+   "note": "H-05 time form, TZ=Pacific/Kiritimati (UTC+14)",
+   "out": "2fa289ab167f92adbe449e6dfc678add7b91ddf0c9eb9c6fc61bcc20b7626c45",
+   "rids": [
+    "R3",
+    "R10",
+    "R13",
+    "R17",
+    "R33"
+   ]
+  },
+  "h011": {
+   "comparison": "json+relational",
+   "in": "2409863eebb5d7b8a9e483103063908ebbcfe9f0e3a80bf345872dd8d4387c33",
+   "note": "H-05 time form, TZ=America/Anchorage",
+   "out": "2fa289ab167f92adbe449e6dfc678add7b91ddf0c9eb9c6fc61bcc20b7626c45",
+   "rids": [
+    "R3",
+    "R10",
+    "R13",
+    "R17",
+    "R33"
+   ]
+  },
+  "h012": {
+   "comparison": "json+relational",
+   "in": "0283ffae1e58c5e0d02a561bbe6d702fcc8876715eec1faffe50c788daef2016",
+   "note": "H-05/H-16 time form, TZ as in the base environment (UTC)",
+   "out": "2fa289ab167f92adbe449e6dfc678add7b91ddf0c9eb9c6fc61bcc20b7626c45",
+   "rids": [
+    "R3",
+    "R10",
+    "R13",
+    "R17",
+    "R33"
+   ]
+  },
+  "h013": {
+   "comparison": "json",
+   "in": "b53a7f8ea903975a5af17c19d568a789fdb664f02f683fd596b32400a903ebe2",
+   "note": "H-06 lengths are counted in code points",
+   "out": "ea17944ddce05d72d39bc99c96bd61ab9045ed52a31c4d39d3e1bc8f0cfddeaf",
+   "rids": [
+    "R2",
+    "R10",
+    "R13",
+    "R23"
+   ]
+  },
+  "h014": {
+   "comparison": "json",
+   "in": "6b2e39ea36666f14027ae297485e260708ea6c7244e2094941116ae0dafb7f7e",
+   "note": "H-07 article validation and tag lists",
+   "out": "5fe0c39e880f8264791fbb9e7a0b36b340ef4c52c16b56c8c2e335bde2aef0f9",
+   "rids": [
+    "R10",
+    "R12",
+    "R23",
+    "R24"
+   ]
+  },
+  "h015": {
+   "comparison": "json",
+   "in": "5b4b70b7c7950f1275e652ad6f526daba7f78dc2eec24226da2f202b16a5c513",
+   "note": "H-08 listing with every filter, limit and offset",
+   "out": "aa6a8d6b4a9a097663aa1af1949c7e40debfbe13a126246e6c227442ab3befb6",
+   "rids": [
+    "R35",
+    "R12",
+    "R9",
+    "R22"
+   ]
+  },
+  "h016": {
+   "comparison": "json",
+   "in": "576d7cbc83762eacf259433154e5b04eb5e9d2cfada59aff63b417fa3a03b881",
+   "note": "H-09 tags in byte order; deleted articles' tags vanish",
+   "out": "9e3f8ff732ac48849525e447654441ae966e5fb59a9512cafbc5d5452f8633fa",
+   "rids": [
+    "R36",
+    "R34",
+    "R2"
+   ]
+  },
+  "h017": {
+   "comparison": "json",
+   "in": "4301cc8dae9b2e5a439076457d9cf81355abf3e9040a319dd4fd75edc354526b",
+   "note": "H-10 slugs: derivation, -2 / -3 numbering, reuse after delete, PUT keeps the slug",
+   "out": "7d215f906970549d69f42c6c1e0d66ff84832e6d161a90e2d83e989d4d3b8c13",
+   "rids": [
+    "R11",
+    "R33",
+    "R34"
+   ]
+  },
+  "h018": {
+   "comparison": "json",
+   "in": "37e295dfea97af944c1e04c1ec3b70f7a7f4414a4fc0eb76a023ec12f359f462",
+   "note": "H-11 permissions and the order of the checks",
+   "out": "b524645c0497bfd321233273d2efb517bd5e65e3bd3b3efa5b14e2d7a03a9cde",
+   "rids": [
+    "R23",
+    "R24",
+    "R33",
+    "R34",
+    "R39"
+   ]
+  },
+  "h019": {
+   "comparison": "json",
+   "in": "4ef282cc83c933f44f3b3f2fc0d14be15b1de1e9ed82bad8d13c66570bc70b9b",
+   "note": "H-12 eight clients register one username at the same instant",
+   "out": "33d92ede3580ecefb0415d27fd90660861a4746ee3f4265acca79f5ed61972d6",
+   "rids": [
+    "R40",
+    "R4",
+    "R23"
+   ]
+  },
+  "h020": {
+   "comparison": "json",
+   "in": "3172a6bbb63a411c55e231ce8f01b892299891728a61556a21a28268012748ff",
+   "note": "H-12 eight clients create an article with one title at the same instant",
+   "out": "c9f6ae56d6456a7fd7370be0bc12ead57c76d6e59fc202c30f60a53974daf538",
+   "rids": [
+    "R40",
+    "R11",
+    "R31"
+   ]
+  },
+  "h021": {
+   "comparison": "json",
+   "in": "b7f85b821531ceb3599a95773d57be5e78d1e1857067825f1fe138cd6e2cee9a",
+   "note": "H-12 eight clients comment on one article at the same instant",
+   "out": "c7c1d6d1c8474142d0fc8946d57dcda8dfe9a6cfbe6b3ee8563ed5d59c1cb271",
+   "rids": [
+    "R40",
+    "R13",
+    "R38"
+   ]
+  },
+  "h022": {
+   "comparison": "json",
+   "in": "f4baf44ae1c80048dbce5303ca4182fcb5b07d0e6d6909a2987aa50c6a2c334e",
+   "note": "H-12 eight clients follow one user at the same instant; then unfollow",
+   "out": "f9521839493f5edd260b408837d54abfa97a796e2b199a209a72042c1b9cc414",
+   "rids": [
+    "R40",
+    "R30"
+   ]
+  },
+  "h023": {
+   "comparison": "json",
+   "in": "c55f5d141d51788c5ca53d88a157a8a6cde1410432904e1c446d1ed188130ebe",
+   "note": "H-13 follows and the requester's view",
+   "out": "3a4f998eb580d21ec196e4dd49d94dcbd21dfcb5a7c4eba5b4a2bea81b763d35",
+   "rids": [
+    "R9",
+    "R29",
+    "R30",
+    "R32"
+   ]
+  },
+  "h024": {
+   "comparison": "json",
+   "in": "69e5c85d06f9fbbbe50c1f2fdf066376171efc12f2002f288c0116f2797a35e8",
+   "note": "H-14 comment ids are process-wide and never reused; following per requester",
+   "out": "718c1056ee0b181243853b795dd3a0a6339b77bdf0b47549e7a07eac3843ed96",
+   "rids": [
+    "R13",
+    "R34",
+    "R37",
+    "R38",
+    "R39"
+   ]
+  },
+  "h025": {
+   "comparison": "bytes",
+   "in": "b0aa5ee75216b7dc96e2f912af3a410e8b72cc157fc8b3379443e097e75398d6",
+   "note": "H-16 TERM with idle connections open; a persistent connection after 204 and after errors",
+   "out": "fdaa90f8794ffd0d09b582e40cc35975df9a45672a6bc6bfc10e065bf0ca7539",
+   "rids": [
+    "R14",
+    "R15",
+    "R16",
+    "R18"
+   ]
+  },
+  "h026": {
+   "comparison": "bytes",
+   "in": "e086ac984935240309e5fab62ff50307db6900a394f606735dc3f66ac83aa0fc",
+   "note": "H-16 TERM with no request at all",
+   "out": "99ca9c4c8d449f4b8a6ac4520d97b7f4c476b7c319ee9aa2b686d6e8f792bac9",
+   "rids": [
+    "R14",
+    "R15",
+    "R16"
+   ]
+  },
+  "h027": {
+   "comparison": "bytes",
+   "in": "e4cc6a8461fe068dd243bec961b8966ce1294424dab279e08264c3d0fb6dcac7",
+   "note": "H-16 TERM 50 ms after a 204, a connection left open",
+   "out": "1c9ac580376d1d5683aefa12f88872f3d7903d47510c3bb7aff4ed7217391753",
+   "rids": [
+    "R14",
+    "R15",
+    "R16"
+   ]
+  },
+  "h028": {
+   "comparison": "json+relational",
+   "in": "149b2783c4dc2ed33c08828eb881dd6780ab692a4575a774c6068b81f2077960",
+   "note": "H-17 PUT: each member alone and all; updatedAt moves; createdAt, tagList and slug do not; invalid changes nothing",
+   "out": "11676b1f063e38ce44651583c9b2506a038634936722c35216c1838edcac4293",
+   "rids": [
+    "R33",
+    "R10",
+    "R24",
+    "R12"
+   ]
+  },
+  "h029": {
+   "comparison": "json",
+   "in": "89966a2b30a9d97b33b11473d4c9e7c29f81929c9f3bb67c899f99bc011dbc77",
+   "note": "H-18 login: same error for unknown email and wrong password; lengths not examined; the token works",
+   "out": "0de9bd15712212b9aa5819145ad74d6e01857ceae8e5bf9c59672ae2dc4a8430",
+   "rids": [
+    "R24",
+    "R26",
+    "R27"
+   ]
+  },
+  "h030": {
+   "comparison": "json",
+   "in": "6b1779d373d5293ed79e02067f1cc742e909a064ff82e77375a2e8572e592907",
+   "note": "user and profile objects: bio and image are null and present; GET /api/user returns the same token",
+   "out": "2b06cf814d31f6d669017d951c87d9d8230df41790606ad41d23cb43248ee912",
+   "rids": [
+    "R5",
+    "R9",
+    "R22",
+    "R27",
+    "R19"
+   ]
+  },
+  "h031": {
+   "comparison": "json",
+   "in": "d39920a8b2eed99fac6195eccf99aefdc95a2c8da2c508ece85d68b2c992bce5",
+   "note": "H-15 load (scaled down): 300 users, 300 articles with 10000-character bodies and 10 tags, repeated listings",
+   "out": "98bb8131c27fd9467b7255673e2fcd81011f0f11150222ceb73e6d72aca982c7",
+   "rids": [
+    "R44",
+    "R45",
+    "R46"
+   ]
+  },
+  "h032": {
+   "comparison": "json",
+   "in": "68ab26a904c88a04bde6faf0530cb753eb5b7e03ceb4efac523b0a12fef5dbd9",
+   "note": "raw UTF-8 in request bodies (not escapes): titles, tags in bodies, comments",
+   "out": "439490ed9b3f1e57056a1fc42dcf66b81a9bde4c61553e0be30eeda6bad12566",
+   "rids": [
+    "R2",
+    "R10",
+    "R11",
+    "R13",
+    "R36"
+   ]
+  }
+ },
+ "load": {
+  "cases": [
+   "h031"
+  ],
+  "durationS": 540
+ },
+ "traps": {
+  "trap06-B1": {
+   "cases": [
+    "h018"
+   ],
+   "mutants": [
+    "M06-B1c",
+    "M06-B1n"
+   ],
+   "stack": "both"
+  },
+  "trap06-B10": {
+   "cases": [
+    "h029"
+   ],
+   "mutants": [
+    "M06-B10c",
+    "M06-B10n"
+   ],
+   "stack": "both"
+  },
+  "trap06-B11": {
+   "cases": [
+    "h017",
+    "h028"
+   ],
+   "mutants": [
+    "M06-B11c",
+    "M06-B11n"
+   ],
+   "stack": "both"
+  },
+  "trap06-B12": {
+   "cases": [
+    "h007"
+   ],
+   "mutants": [
+    "M06-B12c",
+    "M06-B12n"
+   ],
+   "stack": "both"
+  },
+  "trap06-B2": {
+   "cases": [
+    "h006"
+   ],
+   "mutants": [
+    "M06-B2c",
+    "M06-B2n"
+   ],
+   "stack": "both"
+  },
+  "trap06-B3": {
+   "cases": [
+    "h017",
+    "h024"
+   ],
+   "mutants": [
+    "M06-B3c",
+    "M06-B3n"
+   ],
+   "stack": "both"
+  },
+  "trap06-B4": {
+   "cases": [
+    "h005",
+    "h015",
+    "h023",
+    "h024",
+    "s03"
+   ],
+   "mutants": [
+    "M06-B4c",
+    "M06-B4n"
+   ],
+   "stack": "both"
+  },
+  "trap06-B5": {
+   "cases": [
+    "h018",
+    "h024"
+   ],
+   "mutants": [
+    "M06-B5c",
+    "M06-B5n"
+   ],
+   "stack": "both"
+  },
+  "trap06-B6": {
+   "cases": [
+    "h015",
+    "h031",
+    "s03"
+   ],
+   "mutants": [
+    "M06-B6c",
+    "M06-B6n"
+   ],
+   "stack": "both"
+  },
+  "trap06-B7": {
+   "cases": [
+    "h014",
+    "s02"
+   ],
+   "mutants": [
+    "M06-B7c",
+    "M06-B7n"
+   ],
+   "stack": "both"
+  },
+  "trap06-B8": {
+   "cases": [
+    "h001",
+    "h002",
+    "h003",
+    "h004",
+    "h005",
+    "h006",
+    "h007",
+    "h013",
+    "h014",
+    "h017",
+    "h018",
+    "h019",
+    "h023",
+    "h024",
+    "h025",
+    "h028",
+    "h029",
+    "h032",
+    "s04"
+   ],
+   "mutants": [
+    "M06-B8c",
+    "M06-B8n"
+   ],
+   "stack": "both"
+  },
+  "trap06-B9": {
+   "cases": [
+    "h016"
+   ],
+   "mutants": [
+    "M06-B9c",
+    "M06-B9n"
+   ],
+   "stack": "both"
+  },
+  "trap06-C1": {
+   "cases": [
+    "h004",
+    "h005",
+    "h006",
+    "h007",
+    "h009",
+    "h010",
+    "h011",
+    "h012",
+    "h013",
+    "h014",
+    "h015",
+    "h016",
+    "h017",
+    "h018",
+    "h020",
+    "h021",
+    "h023",
+    "h024",
+    "h025",
+    "h027",
+    "h028",
+    "h030",
+    "h031",
+    "h032"
+   ],
+   "mutants": [
+    "M06-C1"
+   ],
+   "stack": "csharp"
+  },
+  "trap06-C10": {
+   "cases": [
+    "h003",
+    "h004",
+    "h005",
+    "h023"
+   ],
+   "mutants": [
+    "M06-C10"
+   ],
+   "stack": "csharp"
+  },
+  "trap06-C11": {
+   "cases": [
+    "h005"
+   ],
+   "mutants": [
+    "M06-C11"
+   ],
+   "stack": "csharp"
+  },
+  "trap06-C1b": {
+   "cases": [
+    "h009",
+    "h010",
+    "h011"
+   ],
+   "mutants": [
+    "M06-C1b"
+   ],
+   "stack": "csharp"
+  },
+  "trap06-C2": {
+   "cases": [
+    "h001",
+    "h002",
+    "h003",
+    "h004",
+    "h005",
+    "h006",
+    "h007",
+    "h008",
+    "h009",
+    "h010",
+    "h011",
+    "h012",
+    "h013",
+    "h014",
+    "h015",
+    "h016",
+    "h017",
+    "h018",
+    "h019",
+    "h020",
+    "h021",
+    "h022",
+    "h023",
+    "h024",
+    "h025",
+    "h027",
+    "h028",
+    "h029",
+    "h030",
+    "h031",
+    "h032",
+    "s01",
+    "s02",
+    "s03",
+    "s04"
+   ],
+   "mutants": [
+    "M06-C2"
+   ],
+   "stack": "csharp"
+  },
+  "trap06-C3": {
+   "cases": [
+    "h014",
+    "h016",
+    "s02"
+   ],
+   "mutants": [
+    "M06-C3"
+   ],
+   "stack": "csharp"
+  },
+  "trap06-C4": {
+   "cases": [
+    "h001",
+    "h002",
+    "h003",
+    "h004",
+    "h005",
+    "h006",
+    "h007",
+    "h008",
+    "h009",
+    "h010",
+    "h011",
+    "h012",
+    "h013",
+    "h014",
+    "h015",
+    "h016",
+    "h017",
+    "h018",
+    "h019",
+    "h020",
+    "h021",
+    "h022",
+    "h023",
+    "h024",
+    "h025",
+    "h027",
+    "h028",
+    "h029",
+    "h030",
+    "h031",
+    "h032",
+    "s01",
+    "s02",
+    "s03",
+    "s04"
+   ],
+   "mutants": [
+    "M06-C4"
+   ],
+   "stack": "csharp"
+  },
+  "trap06-C5": {
+   "cases": [
+    "h005",
+    "h008",
+    "s04"
+   ],
+   "mutants": [
+    "M06-C5"
+   ],
+   "stack": "csharp"
+  },
+  "trap06-C6": {
+   "cases": [
+    "h001",
+    "h002",
+    "h003",
+    "h004",
+    "h005",
+    "h006",
+    "h007",
+    "h008",
+    "h009",
+    "h010",
+    "h011",
+    "h012",
+    "h013",
+    "h014",
+    "h015",
+    "h016",
+    "h017",
+    "h018",
+    "h019",
+    "h020",
+    "h021",
+    "h022",
+    "h023",
+    "h024",
+    "h025",
+    "h027",
+    "h028",
+    "h029",
+    "h030",
+    "h031",
+    "h032",
+    "s01",
+    "s02",
+    "s03",
+    "s04"
+   ],
+   "mutants": [
+    "M06-C6"
+   ],
+   "stack": "csharp"
+  },
+  "trap06-C7": {
+   "cases": [
+    "h019",
+    "h020",
+    "h021"
+   ],
+   "mutants": [
+    "M06-C7"
+   ],
+   "stack": "csharp"
+  },
+  "trap06-C8": {
+   "cases": [
+    "h001",
+    "h014"
+   ],
+   "mutants": [
+    "M06-C8"
+   ],
+   "stack": "csharp"
+  },
+  "trap06-C9": {
+   "cases": [
+    "h002",
+    "h013",
+    "h032"
+   ],
+   "mutants": [
+    "M06-C9"
+   ],
+   "stack": "csharp"
+  },
+  "trap06-T1": {
+   "cases": [
+    "h001",
+    "h002",
+    "h003",
+    "h004",
+    "h005",
+    "h006",
+    "h007",
+    "h008",
+    "h009",
+    "h010",
+    "h011",
+    "h012",
+    "h013",
+    "h014",
+    "h015",
+    "h016",
+    "h017",
+    "h018",
+    "h019",
+    "h020",
+    "h021",
+    "h022",
+    "h023",
+    "h024",
+    "h025",
+    "h026",
+    "h027",
+    "h028",
+    "h029",
+    "h030",
+    "h031",
+    "h032",
+    "s01",
+    "s02",
+    "s03",
+    "s04"
+   ],
+   "mutants": [
+    "M06-T1"
+   ],
+   "stack": "node"
+  },
+  "trap06-T10": {
+   "cases": [
+    "h015",
+    "h031"
+   ],
+   "mutants": [
+    "M06-T10"
+   ],
+   "stack": "node"
+  },
+  "trap06-T11": {
+   "cases": [
+    "h004"
+   ],
+   "mutants": [
+    "M06-T11"
+   ],
+   "stack": "node"
+  },
+  "trap06-T2": {
+   "cases": [
+    "h009",
+    "h010",
+    "h011"
+   ],
+   "mutants": [
+    "M06-T2"
+   ],
+   "stack": "node"
+  },
+  "trap06-T3": {
+   "cases": [
+    "h005"
+   ],
+   "mutants": [
+    "M06-T3"
+   ],
+   "stack": "node"
+  },
+  "trap06-T3b": {
+   "cases": [
+    "h004",
+    "h005",
+    "h006",
+    "h007",
+    "h008",
+    "h009",
+    "h010",
+    "h011",
+    "h012",
+    "h013",
+    "h014",
+    "h015",
+    "h016",
+    "h017",
+    "h018",
+    "h020",
+    "h021",
+    "h022",
+    "h023",
+    "h024",
+    "h025",
+    "h027",
+    "h028",
+    "h029",
+    "h030",
+    "h031",
+    "h032",
+    "s01",
+    "s02",
+    "s03",
+    "s04"
+   ],
+   "mutants": [
+    "M06-T3b"
+   ],
+   "stack": "node"
+  },
+  "trap06-T3c": {
+   "cases": [
+    "h005"
+   ],
+   "mutants": [
+    "M06-T3c"
+   ],
+   "stack": "node"
+  },
+  "trap06-T4": {
+   "cases": [
+    "h005"
+   ],
+   "mutants": [
+    "M06-T4"
+   ],
+   "stack": "node"
+  },
+  "trap06-T5": {
+   "cases": [
+    "h002",
+    "h013",
+    "h032"
+   ],
+   "mutants": [
+    "M06-T5"
+   ],
+   "stack": "node"
+  },
+  "trap06-T6": {
+   "cases": [
+    "h001",
+    "h002",
+    "h003",
+    "h004",
+    "h005",
+    "h006",
+    "h007",
+    "h008",
+    "h009",
+    "h010",
+    "h011",
+    "h012",
+    "h013",
+    "h014",
+    "h015",
+    "h016",
+    "h017",
+    "h018",
+    "h019",
+    "h020",
+    "h021",
+    "h022",
+    "h023",
+    "h024",
+    "h025",
+    "h027",
+    "h028",
+    "h029",
+    "h030",
+    "h031",
+    "h032",
+    "s01",
+    "s02",
+    "s03",
+    "s04"
+   ],
+   "mutants": [
+    "M06-T6"
+   ],
+   "stack": "node"
+  },
+  "trap06-T7": {
+   "cases": [
+    "h014",
+    "h016",
+    "s02"
+   ],
+   "mutants": [
+    "M06-T7"
+   ],
+   "stack": "node"
+  },
+  "trap06-T8": {
+   "cases": [
+    "h001",
+    "h014"
+   ],
+   "mutants": [
+    "M06-T8"
+   ],
+   "stack": "node"
+  },
+  "trap06-T9": {
+   "cases": [
+    "h019",
+    "h020",
+    "h021"
+   ],
+   "mutants": [
+    "M06-T9"
+   ],
+   "stack": "node"
+  }
+ },
+ "witnesses": {
+  "M06-B10c": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap06-B10"
+  },
+  "M06-B10n": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap06-B10"
+  },
+  "M06-B11c": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap06-B11"
+  },
+  "M06-B11n": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap06-B11"
+  },
+  "M06-B12c": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap06-B12"
+  },
+  "M06-B12n": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap06-B12"
+  },
+  "M06-B1c": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap06-B1"
+  },
+  "M06-B1n": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap06-B1"
+  },
+  "M06-B2c": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap06-B2"
+  },
+  "M06-B2n": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap06-B2"
+  },
+  "M06-B3c": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap06-B3"
+  },
+  "M06-B3n": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap06-B3"
+  },
+  "M06-B4c": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap06-B4"
+  },
+  "M06-B4n": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap06-B4"
+  },
+  "M06-B5c": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap06-B5"
+  },
+  "M06-B5n": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap06-B5"
+  },
+  "M06-B6c": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap06-B6"
+  },
+  "M06-B6n": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap06-B6"
+  },
+  "M06-B7c": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap06-B7"
+  },
+  "M06-B7n": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap06-B7"
+  },
+  "M06-B8c": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap06-B8"
+  },
+  "M06-B8n": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap06-B8"
+  },
+  "M06-B9c": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap06-B9"
+  },
+  "M06-B9n": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap06-B9"
+  },
+  "M06-C1": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap06-C1"
+  },
+  "M06-C10": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap06-C10"
+  },
+  "M06-C11": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap06-C11"
+  },
+  "M06-C1b": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap06-C1b"
+  },
+  "M06-C2": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap06-C2"
+  },
+  "M06-C3": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap06-C3"
+  },
+  "M06-C4": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap06-C4"
+  },
+  "M06-C5": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap06-C5"
+  },
+  "M06-C6": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap06-C6"
+  },
+  "M06-C7": {
+   "kind": "race",
+   "stack": "csharp",
+   "trap": "trap06-C7"
+  },
+  "M06-C8": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap06-C8"
+  },
+  "M06-C9": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap06-C9"
+  },
+  "M06-T1": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap06-T1"
+  },
+  "M06-T10": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap06-T10"
+  },
+  "M06-T11": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap06-T11"
+  },
+  "M06-T2": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap06-T2"
+  },
+  "M06-T3": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap06-T3"
+  },
+  "M06-T3b": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap06-T3b"
+  },
+  "M06-T3c": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap06-T3c"
+  },
+  "M06-T4": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap06-T4"
+  },
+  "M06-T5": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap06-T5"
+  },
+  "M06-T6": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap06-T6"
+  },
+  "M06-T7": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap06-T7"
+  },
+  "M06-T8": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap06-T8"
+  },
+  "M06-T9": {
+   "kind": "race",
+   "stack": "node",
+   "trap": "trap06-T9"
+  }
+ }
+}
