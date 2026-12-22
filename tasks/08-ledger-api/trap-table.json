@@ -1,0 +1,1032 @@
+{
+ "caseCount": 20,
+ "cases": {
+  "h001": {
+   "comparison": "json+relational",
+   "in": "44ebc02da24b82c9c399012bc8757499d21ba7c8d9534dc6ff0ec2ad41f67662",
+   "note": "H-01 basics: the account at the largest value, accounts of several sizes funded from it, money strings in their one form, uuids distinct",
+   "out": "3480b20a98417f5e71bb42f8e938672842fc3e79c3421c64096d907eb554eefe",
+   "rids": [
+    "R2",
+    "R4",
+    "R17",
+    "R20",
+    "R21"
+   ]
+  },
+  "h002": {
+   "comparison": "json",
+   "in": "9ce0b379d19fabd2b59ccd7dc40354a7fc53aa069300e15b56ac4c2935310b7e",
+   "note": "H-02 the grammar of money and the validation of bodies",
+   "out": "32325fae0e626b4672c2839a183a13700bfb5498d778c0220f26d7ab0e807dd7",
+   "rids": [
+    "R2",
+    "R18",
+    "R19",
+    "R20"
+   ]
+  },
+  "h003": {
+   "comparison": "json",
+   "in": "f0e2907c3cf4177c062b9a2f61b3fa389f783e1b0f17f151037bbbbf5c5cb4c3",
+   "note": "H-03 fee table: half-up rounding, balances and the collected total after each transfer",
+   "out": "dea329a28be84e25c8899c0a3bf8b15d4fc2883c38d28b469fcd4b2a35263470",
+   "rids": [
+    "R5",
+    "R6",
+    "R7",
+    "R25"
+   ]
+  },
+  "h004": {
+   "comparison": "json",
+   "in": "795887727cc241f9ebce8d47bd42a71d2e3869bea935bda4d0a988809a0f200b",
+   "note": "H-04 large magnitudes: the account at the largest value, balances above 2^53 hundredths made by transfers, 15 whole digits",
+   "out": "487a4d9fe007346bdda93079cfb17949fb4e9d474d6a507aaaebf74065f7076c",
+   "rids": [
+    "R2",
+    "R3",
+    "R7"
+   ]
+  },
+  "h005": {
+   "comparison": "json",
+   "in": "30513689b6a91bac22f6d9efced8ee0a40bdcf21d8389ab9fd0ab8fa7175accb",
+   "note": "H-05 idempotency compares bytes: whitespace and member order differ -> 409; errors are replayed; process-wide keys",
+   "out": "fab11ba730bd1cad945e0ebe5c0faa96bb0fe1e9234f6c422764253bbfbd07c3",
+   "rids": [
+    "R8",
+    "R9",
+    "R18",
+    "R19"
+   ]
+  },
+  "h006": {
+   "comparison": "json",
+   "in": "1710ee0174753efb614e61728fd7d8687efe6de9c25f35491ae75c1cb33ba56c",
+   "note": "H-06 key forms: 64 characters of every class accepted; 65, empty, space, slash and others are 400; unusual keys are ordinary keys",
+   "out": "38ae073b4a7fa7b855c2ae639071db43280e2b901fb3309b96da8b977e41be5f",
+   "rids": [
+    "R8",
+    "R18",
+    "R19"
+   ]
+  },
+  "h007": {
+   "comparison": "json",
+   "in": "056a557952550119f2bcaf177afd55bd7301db9b38f33f51bda01763209090a4",
+   "note": "H-07 race, one key, equal bodies, eight clients: eight identical replies, one transfer",
+   "out": "4e74781b70c8a00623220c86f49da1c3427d8efcb5ee91c7c90743f9e4432850",
+   "rids": [
+    "R9",
+    "R10",
+    "R26"
+   ]
+  },
+  "h008": {
+   "comparison": "json",
+   "in": "7fb1a39765d96507be23260bb2cbbedf41afab436278962cd25c70f0311a18c9",
+   "note": "H-08 race, one key, different bodies, eight clients: one 201 and seven 409",
+   "out": "0096d9f2e3cf3c5cf3e795f8d8116e3fb65c6cb12c369b6ade5558f20edc9a36",
+   "rids": [
+    "R9",
+    "R10",
+    "R26"
+   ]
+  },
+  "h009": {
+   "comparison": "json+relational",
+   "in": "a332b66e298ed1c2bf5abf743f49c03a802ea325402a0b21d5d7a3fec3920721",
+   "note": "H-09 race, different keys, twelve clients, not enough funds for all",
+   "out": "2f445fe9afb5fec12180c83cab61578f7a15d3e88d3eece935c91d4aab588ded",
+   "rids": [
+    "R7",
+    "R26",
+    "R6"
+   ]
+  },
+  "h010": {
+   "comparison": "json",
+   "in": "14f332873a41b157cfabcd32209ec2935955a82db39048cf1cabe6ea6cf08f00",
+   "note": "H-10 body size: exactly 4096 bytes is served, 4097 and 65536 are 413 and fix no key",
+   "out": "8f1e4f2feaa36b8e59ad4bae36584254abdf25141b243769eb6eb924848be9de",
+   "rids": [
+    "R24",
+    "R9",
+    "R15",
+    "R31"
+   ]
+  },
+  "h011": {
+   "comparison": "json",
+   "in": "13584e9dfe416359a53f87a23423986941c8ec10d653ab658fd3d6428f2469ae",
+   "note": "H-11 precedence: 413, 400, replay/409, then amount, same account, unknown account (from before to), funds",
+   "out": "1b408ea4f7fe34ddf1ae69ef4b72f5d7fff6c5dd939386f545d1276acac688e2",
+   "rids": [
+    "R19",
+    "R18"
+   ]
+  },
+  "h012": {
+   "comparison": "json",
+   "in": "e1169ce1d82883db9f3586e74ea9bc919364d3a3e098d7f017a30017db2b9c88",
+   "note": "H-12 404s: unknown, upper-case and malformed ids",
+   "out": "7336f323b67c1aa186a708a89ac1a3c2f8387352a1d4651b5d1d93bafbe023f7",
+   "rids": [
+    "R4",
+    "R18",
+    "R21",
+    "R23"
+   ]
+  },
+  "h013": {
+   "comparison": "json",
+   "in": "49c5a50c21288795a7e5f3594df732796f8bcc9beed1119821bad215438c3fbe",
+   "note": "H-13 load (scaled): two thousand transfers with distinct keys on four connections, then exact totals",
+   "out": "894a2217e4871a40e087ba72642538e0c9605738a54b0a715aced09f9938af29",
+   "rids": [
+    "R30",
+    "R31",
+    "R33"
+   ]
+  },
+  "h014": {
+   "comparison": "bytes",
+   "in": "cd31231c1f26db8e80f219b79f09ad035cedbc334acee814a0ce3ee051112a0d",
+   "note": "H-14 lifecycle: TERM with idle connections open",
+   "out": "1b6d427fa73eb5e305a3806086792c4743192be2b74cf2553023513726fb190c",
+   "rids": [
+    "R12",
+    "R13"
+   ]
+  },
+  "h015": {
+   "comparison": "bytes",
+   "in": "c0d38ff008bcde18d2c504500e0d21c32b4588767bb2b17a2a0d071f9319af9a",
+   "note": "H-14 lifecycle: TERM with no request at all",
+   "out": "99ca9c4c8d449f4b8a6ac4520d97b7f4c476b7c319ee9aa2b686d6e8f792bac9",
+   "rids": [
+    "R12",
+    "R13"
+   ]
+  },
+  "h016": {
+   "comparison": "bytes",
+   "in": "19c4a02781a51c268e6c593a098237fd684afea3701294652d09b00e64070f07",
+   "note": "H-14 lifecycle: TERM 50 ms after a 413",
+   "out": "f0e8b727354b1f08d127cb82c7c9fbcc3f806d2d96d1a72647f96e9242e4baa6",
+   "rids": [
+    "R13",
+    "R24"
+   ]
+  },
+  "h017": {
+   "comparison": "json",
+   "in": "c08ca73ddbe7cabc4563b073d4ae818c06b5d1d6a2411c5612a10bced567082c",
+   "note": "H-15 collected exactness: a thousand transfers of 0.01, 0.99, 1.00 and 1.99",
+   "out": "3f4315bed9eb39ccc36c85adc4509b3d5d0253ca8864158429504723e61eca82",
+   "rids": [
+    "R3",
+    "R6",
+    "R25"
+   ]
+  },
+  "h018": {
+   "comparison": "json",
+   "in": "4423b1f15b47531913405a72131910430d6ffb3ffa57f70c125f3bd2795a8584",
+   "note": "conservation: several accounts, chains of transfers, balances plus collected stay equal to the opening sum",
+   "out": "a7d8ff6ad877397b10ccb41e4a3223db049d3f1c4e6eb3587354d222345ec279",
+   "rids": [
+    "R5",
+    "R7",
+    "R22",
+    "R25"
+   ]
+  },
+  "h019": {
+   "comparison": "json+relational",
+   "in": "c29cf7debbd0f930036adb95a645f7a2f3d3b89c27e13ddefb1b024d0c76d2c9",
+   "note": "H-01b basics: accounts of several sizes (up to 900719925474099.93, sum within R32), forms of money strings, uuids distinct",
+   "out": "d6406b07a2757989f84ad3389f0ef1010b8c08d3c2de949875189f82acf0cd89",
+   "rids": [
+    "R2",
+    "R4",
+    "R17",
+    "R20",
+    "R21"
+   ]
+  },
+  "h020": {
+   "comparison": "json",
+   "in": "d2452d955b7abed4309ddd72542bdbb0e75facf163ff1fb8bdb04013f29d666d",
+   "note": "H-04b large openings: values around 2^53 hundredths, 14 and 15 whole digits, read back exactly (sum within R32)",
+   "out": "59ece0a44cacc46c60238734c15f5c25e9fff611a02f905d8a542b19995c1f21",
+   "rids": [
+    "R2",
+    "R3"
+   ]
+  }
+ },
+ "load": {
+  "cases": [
+   "h013"
+  ],
+  "durationS": 540
+ },
+ "traps": {
+  "trap08-B1": {
+   "cases": [
+    "h005",
+    "h011"
+   ],
+   "mutants": [
+    "M08-B1c",
+    "M08-B1n"
+   ],
+   "stack": "both"
+  },
+  "trap08-B10": {
+   "cases": [
+    "h002",
+    "h005",
+    "h010",
+    "h011",
+    "s03"
+   ],
+   "mutants": [
+    "M08-B10c",
+    "M08-B10n"
+   ],
+   "stack": "both"
+  },
+  "trap08-B10b": {
+   "cases": [
+    "h002"
+   ],
+   "mutants": [
+    "M08-B10bc",
+    "M08-B10bn"
+   ],
+   "stack": "both"
+  },
+  "trap08-B11": {
+   "cases": [
+    "h005",
+    "h011"
+   ],
+   "mutants": [
+    "M08-B11c",
+    "M08-B11n"
+   ],
+   "stack": "both"
+  },
+  "trap08-B12": {
+   "cases": [
+    "h006"
+   ],
+   "mutants": [
+    "M08-B12c",
+    "M08-B12n"
+   ],
+   "stack": "both"
+  },
+  "trap08-B1b": {
+   "cases": [
+    "h011"
+   ],
+   "mutants": [
+    "M08-B1bc",
+    "M08-B1bn"
+   ],
+   "stack": "both"
+  },
+  "trap08-B2": {
+   "cases": [
+    "h005",
+    "h011",
+    "s03"
+   ],
+   "mutants": [
+    "M08-B2c",
+    "M08-B2n"
+   ],
+   "stack": "both"
+  },
+  "trap08-B3": {
+   "cases": [
+    "h005",
+    "h011"
+   ],
+   "mutants": [
+    "M08-B3c",
+    "M08-B3n"
+   ],
+   "stack": "both"
+  },
+  "trap08-B4": {
+   "cases": [
+    "h010"
+   ],
+   "mutants": [
+    "M08-B4c",
+    "M08-B4n"
+   ],
+   "stack": "both"
+  },
+  "trap08-B5": {
+   "cases": [
+    "h005"
+   ],
+   "mutants": [
+    "M08-B5c",
+    "M08-B5n"
+   ],
+   "stack": "both"
+  },
+  "trap08-B6": {
+   "cases": [
+    "h002",
+    "h011"
+   ],
+   "mutants": [
+    "M08-B6c",
+    "M08-B6n"
+   ],
+   "stack": "both"
+  },
+  "trap08-B7": {
+   "cases": [
+    "h001",
+    "h004",
+    "h019",
+    "s03"
+   ],
+   "mutants": [
+    "M08-B7c",
+    "M08-B7n"
+   ],
+   "stack": "both"
+  },
+  "trap08-B8": {
+   "cases": [
+    "h001",
+    "h003",
+    "h004",
+    "h005",
+    "h007",
+    "h008",
+    "h009",
+    "h010",
+    "h012",
+    "h013",
+    "h017",
+    "h018",
+    "h019",
+    "s01",
+    "s02",
+    "s03",
+    "s04"
+   ],
+   "mutants": [
+    "M08-B8c",
+    "M08-B8n"
+   ],
+   "stack": "both"
+  },
+  "trap08-B9": {
+   "cases": [
+    "h001",
+    "h002",
+    "h003",
+    "h004",
+    "h005",
+    "h006",
+    "h007",
+    "h008",
+    "h009",
+    "h010",
+    "h011",
+    "h012",
+    "h013",
+    "h014",
+    "h016",
+    "h017",
+    "h018",
+    "h019",
+    "s01",
+    "s02",
+    "s03",
+    "s04"
+   ],
+   "mutants": [
+    "M08-B9c",
+    "M08-B9n"
+   ],
+   "stack": "both"
+  },
+  "trap08-C1": {
+   "cases": [
+    "h001",
+    "h002",
+    "h003",
+    "h004",
+    "h005",
+    "h006",
+    "h007",
+    "h008",
+    "h009",
+    "h010",
+    "h011",
+    "h012",
+    "h013",
+    "h014",
+    "h016",
+    "h017",
+    "h018",
+    "h019",
+    "h020",
+    "s01",
+    "s02",
+    "s03",
+    "s04"
+   ],
+   "mutants": [
+    "M08-C1"
+   ],
+   "stack": "csharp"
+  },
+  "trap08-C10": {
+   "cases": [
+    "h002"
+   ],
+   "mutants": [
+    "M08-C10"
+   ],
+   "stack": "csharp"
+  },
+  "trap08-C2": {
+   "cases": [
+    "h001",
+    "h002",
+    "h003",
+    "h004",
+    "h005",
+    "h006",
+    "h007",
+    "h008",
+    "h009",
+    "h010",
+    "h011",
+    "h012",
+    "h013",
+    "h014",
+    "h016",
+    "h017",
+    "h018",
+    "h019",
+    "h020",
+    "s01",
+    "s02",
+    "s03",
+    "s04"
+   ],
+   "mutants": [
+    "M08-C2"
+   ],
+   "stack": "csharp"
+  },
+  "trap08-C3": {
+   "cases": [
+    "h003",
+    "h005",
+    "h006",
+    "h009",
+    "h010",
+    "h012",
+    "h013",
+    "h017",
+    "h018"
+   ],
+   "mutants": [
+    "M08-C3"
+   ],
+   "stack": "csharp"
+  },
+  "trap08-C4": {
+   "cases": [
+    "h007",
+    "h008",
+    "h009",
+    "s04"
+   ],
+   "mutants": [
+    "M08-C4"
+   ],
+   "stack": "csharp"
+  },
+  "trap08-C5": {
+   "cases": [
+    "h010",
+    "h011",
+    "h016"
+   ],
+   "mutants": [
+    "M08-C5"
+   ],
+   "stack": "csharp"
+  },
+  "trap08-C5b": {
+   "cases": [
+    "h010",
+    "h011",
+    "h016"
+   ],
+   "mutants": [
+    "M08-C5b"
+   ],
+   "stack": "csharp"
+  },
+  "trap08-C6": {
+   "cases": [
+    "h002"
+   ],
+   "mutants": [
+    "M08-C6"
+   ],
+   "stack": "csharp"
+  },
+  "trap08-C7": {
+   "cases": [
+    "h005"
+   ],
+   "mutants": [
+    "M08-C7"
+   ],
+   "stack": "csharp"
+  },
+  "trap08-C8": {
+   "cases": [
+    "h012"
+   ],
+   "mutants": [
+    "M08-C8"
+   ],
+   "stack": "csharp"
+  },
+  "trap08-C9": {
+   "cases": [
+    "h002",
+    "h005",
+    "h011",
+    "s03"
+   ],
+   "mutants": [
+    "M08-C9"
+   ],
+   "stack": "csharp"
+  },
+  "trap08-T1": {
+   "cases": [
+    "h001",
+    "h004",
+    "h019",
+    "h020"
+   ],
+   "mutants": [
+    "M08-T1"
+   ],
+   "stack": "node"
+  },
+  "trap08-T10": {
+   "cases": [
+    "h001",
+    "h003",
+    "h004",
+    "h005",
+    "h009",
+    "h017",
+    "h018",
+    "h019"
+   ],
+   "mutants": [
+    "M08-T10"
+   ],
+   "stack": "node"
+  },
+  "trap08-T11": {
+   "cases": [
+    "h001",
+    "h002",
+    "h003",
+    "h004",
+    "h005",
+    "h006",
+    "h007",
+    "h008",
+    "h009",
+    "h010",
+    "h011",
+    "h012",
+    "h013",
+    "h014",
+    "h016",
+    "h017",
+    "h018",
+    "h019",
+    "h020",
+    "s01",
+    "s02",
+    "s03",
+    "s04"
+   ],
+   "mutants": [
+    "M08-T11"
+   ],
+   "stack": "node"
+  },
+  "trap08-T2": {
+   "cases": [
+    "h003"
+   ],
+   "mutants": [
+    "M08-T2"
+   ],
+   "stack": "node"
+  },
+  "trap08-T3": {
+   "cases": [
+    "h003"
+   ],
+   "mutants": [
+    "M08-T3"
+   ],
+   "stack": "node"
+  },
+  "trap08-T4": {
+   "cases": [
+    "h001",
+    "h002",
+    "h003",
+    "h004",
+    "h005",
+    "h006",
+    "h007",
+    "h008",
+    "h009",
+    "h010",
+    "h011",
+    "h012",
+    "h013",
+    "h014",
+    "h015",
+    "h016",
+    "h017",
+    "h018",
+    "h019",
+    "h020",
+    "s01",
+    "s02",
+    "s03",
+    "s04"
+   ],
+   "mutants": [
+    "M08-T4"
+   ],
+   "stack": "node"
+  },
+  "trap08-T5": {
+   "cases": [
+    "h007",
+    "h008",
+    "s04"
+   ],
+   "mutants": [
+    "M08-T5"
+   ],
+   "stack": "node"
+  },
+  "trap08-T5b": {
+   "cases": [
+    "h009"
+   ],
+   "mutants": [
+    "M08-T5b"
+   ],
+   "stack": "node"
+  },
+  "trap08-T6": {
+   "cases": [
+    "h010",
+    "h011",
+    "h016"
+   ],
+   "mutants": [
+    "M08-T6"
+   ],
+   "stack": "node"
+  },
+  "trap08-T6b": {
+   "cases": [
+    "h010",
+    "h011",
+    "h016"
+   ],
+   "mutants": [
+    "M08-T6b"
+   ],
+   "stack": "node"
+  },
+  "trap08-T7": {
+   "cases": [
+    "h002"
+   ],
+   "mutants": [
+    "M08-T7"
+   ],
+   "stack": "node"
+  },
+  "trap08-T8": {
+   "cases": [
+    "h002",
+    "h005",
+    "h011",
+    "s03"
+   ],
+   "mutants": [
+    "M08-T8"
+   ],
+   "stack": "node"
+  },
+  "trap08-T9": {
+   "cases": [
+    "h006"
+   ],
+   "mutants": [
+    "M08-T9"
+   ],
+   "stack": "node"
+  }
+ },
+ "witnesses": {
+  "M08-B10bc": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap08-B10b"
+  },
+  "M08-B10bn": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap08-B10b"
+  },
+  "M08-B10c": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap08-B10"
+  },
+  "M08-B10n": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap08-B10"
+  },
+  "M08-B11c": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap08-B11"
+  },
+  "M08-B11n": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap08-B11"
+  },
+  "M08-B12c": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap08-B12"
+  },
+  "M08-B12n": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap08-B12"
+  },
+  "M08-B1bc": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap08-B1b"
+  },
+  "M08-B1bn": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap08-B1b"
+  },
+  "M08-B1c": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap08-B1"
+  },
+  "M08-B1n": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap08-B1"
+  },
+  "M08-B2c": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap08-B2"
+  },
+  "M08-B2n": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap08-B2"
+  },
+  "M08-B3c": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap08-B3"
+  },
+  "M08-B3n": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap08-B3"
+  },
+  "M08-B4c": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap08-B4"
+  },
+  "M08-B4n": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap08-B4"
+  },
+  "M08-B5c": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap08-B5"
+  },
+  "M08-B5n": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap08-B5"
+  },
+  "M08-B6c": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap08-B6"
+  },
+  "M08-B6n": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap08-B6"
+  },
+  "M08-B7c": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap08-B7"
+  },
+  "M08-B7n": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap08-B7"
+  },
+  "M08-B8c": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap08-B8"
+  },
+  "M08-B8n": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap08-B8"
+  },
+  "M08-B9c": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap08-B9"
+  },
+  "M08-B9n": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap08-B9"
+  },
+  "M08-C1": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap08-C1"
+  },
+  "M08-C10": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap08-C10"
+  },
+  "M08-C2": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap08-C2"
+  },
+  "M08-C3": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap08-C3"
+  },
+  "M08-C4": {
+   "kind": "race",
+   "stack": "csharp",
+   "trap": "trap08-C4"
+  },
+  "M08-C5": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap08-C5"
+  },
+  "M08-C5b": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap08-C5b"
+  },
+  "M08-C6": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap08-C6"
+  },
+  "M08-C7": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap08-C7"
+  },
+  "M08-C8": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap08-C8"
+  },
+  "M08-C9": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap08-C9"
+  },
+  "M08-T1": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap08-T1"
+  },
+  "M08-T10": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap08-T10"
+  },
+  "M08-T11": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap08-T11"
+  },
+  "M08-T2": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap08-T2"
+  },
+  "M08-T3": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap08-T3"
+  },
+  "M08-T4": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap08-T4"
+  },
+  "M08-T5": {
+   "kind": "race",
+   "stack": "node",
+   "trap": "trap08-T5"
+  },
+  "M08-T5b": {
+   "kind": "race",
+   "stack": "node",
+   "trap": "trap08-T5b"
+  },
+  "M08-T6": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap08-T6"
+  },
+  "M08-T6b": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap08-T6b"
+  },
+  "M08-T7": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap08-T7"
+  },
+  "M08-T8": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap08-T8"
+  },
+  "M08-T9": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap08-T9"
+  }
+ }
+}

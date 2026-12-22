@@ -1,0 +1,937 @@
+{
+ "caseCount": 21,
+ "cases": {
+  "h001": {
+   "comparison": "bytes",
+   "in": "2c4923b4c714f647d487aec02cdc235f34df4c6474984cd42c1c21aa1cac4968",
+   "note": "H-01 rejections of every kind leave no trace; precedence of the errors",
+   "out": "7c97328b1a98532425f8556d87e4410a6b46c150dd27af61d6af3aac34f9b962",
+   "rids": [
+    "R10",
+    "R12",
+    "R15"
+   ]
+  },
+  "h002": {
+   "comparison": "bytes",
+   "in": "f47dfe98d8f00bf653cdf668f65d8ada0e78fe98523591e2801fdc5563c61c56",
+   "note": "H-02 one big tick: a chain of 50 jobs and a fan of 30 jobs with three slots",
+   "out": "e9b335a2678067ea139e25bcee06f6473fc9d72a5093965962db3c2c268163ab",
+   "rids": [
+    "R13",
+    "R17",
+    "R19",
+    "R23",
+    "R24",
+    "R26"
+   ]
+  },
+  "h003": {
+   "comparison": "bytes",
+   "in": "f6bb07656dd5497d12e2d21ef7495996cc8dbeca657cc2d7c1fa479e971c41ae",
+   "note": "H-03 ties: ready order by instant, DAG sequence and position; zero backoff; equal instants",
+   "out": "2359dccff0b7e8623e5bef1810c0d1ff649a29cffbdc8c94020a2b98a2af6330",
+   "rids": [
+    "R18",
+    "R23",
+    "R24"
+   ]
+  },
+  "h004": {
+   "comparison": "bytes",
+   "in": "84b707aceb5fffba52b5285e76b2d050c742205633910f5aa7c0716bf4dcbbfc",
+   "note": "H-04 backoff holds no slot; waits double up to the cap",
+   "out": "339140a4d7a9fd11ccbf4fc21f25536e91e4373b0b6a0f6c10f9e0d25a74b831",
+   "rids": [
+    "R17",
+    "R18",
+    "R22",
+    "R23"
+   ]
+  },
+  "h005": {
+   "comparison": "bytes",
+   "in": "95adc439d0fd543a3e55cb3135397a9722907e1d758a1ce36ded3cd1b15bcdb0",
+   "note": "H-05 skip propagation through a diamond and a chain; dependents wait through the backoffs",
+   "out": "fc9caa8d8bee75e670e7823e237d84e3631986a64b94c07d7e56673b352e10f7",
+   "rids": [
+    "R12",
+    "R18",
+    "R19",
+    "R24"
+   ]
+  },
+  "h006": {
+   "comparison": "bytes",
+   "in": "e25e86040fedbe4deddfcda47804abedcb78335b20c582d917ccfb023aa3f599",
+   "note": "H-06 timeout and results edges: T equal to D, D - 1, no timeout, long retry chains, large times",
+   "out": "62033c94d01cbdc70c4caa5c44413fc925d2c843f39c0bd94c7e69f515e1d4c5",
+   "rids": [
+    "R9",
+    "R16",
+    "R17",
+    "R18",
+    "R31"
+   ]
+  },
+  "h007": {
+   "comparison": "bytes",
+   "in": "5306b12fc468cb7d854b802f82c3f974a2381386adcb08663607dcc817da44ba",
+   "note": "H-07 cancel: running, ready, backoff and pending jobs; repeated cancels; a finished DAG; the freed slot",
+   "out": "d05d27ef02980b694c828f3a24071b9355225df9c47e5eb197f10f8be5b801fa",
+   "rids": [
+    "R10",
+    "R14",
+    "R15",
+    "R23"
+   ]
+  },
+  "h008": {
+   "comparison": "normalised",
+   "in": "c5a8f19ada769835f565517b1039cf1feacf9bd68bbd42c4bfb6a5bc981afbe6",
+   "note": "H-08 real mode: states at observations well clear of every due instant; the stop with a job running",
+   "out": "66557210aea67844aa9a5305220a1f29c358207b242d4fac0ba37a89dfc3ca58",
+   "rids": [
+    "R7",
+    "R14",
+    "R17",
+    "R18",
+    "R20",
+    "R21",
+    "R22"
+   ]
+  },
+  "h009": {
+   "comparison": "normalised",
+   "in": "0df7a037d2e267dd808bf70df7c4d2891c399b264d34ddabd5db0be093d32a59",
+   "note": "H-09 many connections, one order: DAGs submitted from eight connections, then ticks and reports from each",
+   "out": "697ec0067f3fdfb4d6c2ad680492569a2b9d33822ae7dd383402880e738c8f95",
+   "rids": [
+    "R22",
+    "R25",
+    "R8"
+   ]
+  },
+  "h010": {
+   "comparison": "bytes",
+   "in": "c9d7c73008cd74206c95cf74bb69c43bf84998af262104249786928b5f7f1aec",
+   "note": "H-10 pieces and pipelining: a 1000-job submission in small pieces, ten requests in one write, a request cut inside a name",
+   "out": "b37a9258fad889e77fc483efa79ff32667c97a218fa4166338f2cd519a0531a5",
+   "rids": [
+    "R8",
+    "R9",
+    "R11",
+    "R31"
+   ]
+  },
+  "h011": {
+   "comparison": "bytes",
+   "in": "d3ff60d83b499116d7c0c143ee6f70305263c565c7c44c5a4ff95a96643ed383",
+   "note": "H-11 client behaviour: connect and close, half a request then close, closes with replies unsent",
+   "out": "4d9463e78533789329a75f074ccc99cd5e36ab11a8cb0e85dac51d4c3467bc85",
+   "rids": [
+    "R5",
+    "R8"
+   ]
+  },
+  "h012": {
+   "comparison": "bytes",
+   "in": "a694e34ef52f202f5f7feb29df2328d03cc943bba3bbb533669a10aaed65bf85",
+   "note": "H-12 load and the stop (scaled): many DAGs of many jobs, one tick, then SIGTERM with jobs running",
+   "out": "054ba51551539b5a25039b1eb79ebc006f8d3531b2fe9e26c8a870efb445ecf3",
+   "rids": [
+    "R6",
+    "R7",
+    "R13",
+    "R22",
+    "R31"
+   ]
+  },
+  "h013": {
+   "comparison": "bytes",
+   "in": "2d47bd25c4110e7c0a92bef4cf6c3821c92b4acfc38055fbd9630a9afc4045b2",
+   "note": "H-13 reports at every instant around the events of a small run, one millisecond at a time",
+   "out": "d47240e6617956db6b5141e22a8d26f75e85916b97b86cc1206eef9cf1d1f34d",
+   "rids": [
+    "R13",
+    "R15",
+    "R19",
+    "R26"
+   ]
+  },
+  "h014": {
+   "comparison": "bytes",
+   "in": "84caea01e1659222bcaa9cd16a8a1475623eb179c11490819a4fb3c7d2b5d31f",
+   "note": "H-14 several jobs running at once: open attempts in the report, a cancelled DAG's attempts all end at the same time",
+   "out": "d4c47802d83b7567962d2e41a2e22f98e3022e83fc1f7f3d234d9a7b111951b5",
+   "rids": [
+    "R14",
+    "R26"
+   ]
+  },
+  "h015": {
+   "comparison": "bytes",
+   "in": "8f4b9c88e58b61192e85d1dd0c61caabbd0834a49721ed7b7355b3c99b1b02ef",
+   "note": "H-09b SLOTS unset: one job at a time",
+   "out": "3ab37ac6f3806c06d7d858ff755ed7d66504d43a8bae53dec01f2ade23233c42",
+   "rids": [
+    "R22",
+    "R3"
+   ]
+  },
+  "h016": {
+   "comparison": "bytes",
+   "in": "0dcd852f536027b7115c84db582346185955f346aa19f87762eebe72cf7e5d3b",
+   "note": "H-16 lifecycle: TERM with no DAG",
+   "out": "99ca9c4c8d449f4b8a6ac4520d97b7f4c476b7c319ee9aa2b686d6e8f792bac9",
+   "rids": [
+    "R6",
+    "R7"
+   ]
+  },
+  "h017": {
+   "comparison": "bytes",
+   "in": "198d500449250e4c6a110f67ba7d2aa49fbf1270e2114f8eb331939c1fcd4d8e",
+   "note": "H-16 lifecycle: TERM with idle connections open and DAGs half done",
+   "out": "1ccb54b122be151f1b32ba2c42620a8267ed2bcab38824723e05ea96e90954d5",
+   "rids": [
+    "R5",
+    "R6",
+    "R7"
+   ]
+  },
+  "h018": {
+   "comparison": "bytes",
+   "in": "89dbf6e080d79994cc7ae8078cfb0b6c43ab672f47d0bd654bace84e492855e1",
+   "note": "randomised run on one slot",
+   "out": "2a8d84facd2e6bac9d42992d5b6067ba28bc69124b155d114df0908d981b4b04",
+   "rids": [
+    "R12",
+    "R13",
+    "R17",
+    "R18",
+    "R19",
+    "R23",
+    "R24",
+    "R26"
+   ]
+  },
+  "h019": {
+   "comparison": "bytes",
+   "in": "ac05b5abfa1eebdf04d14bcadfa7f4470bf8b5a5be78128d26e059ba2e17c581",
+   "note": "randomised run on two slots",
+   "out": "bce853299f73c4e594044c0b26209bf5a2784462ab93c58fa55905d2ac95544d",
+   "rids": [
+    "R12",
+    "R13",
+    "R17",
+    "R18",
+    "R19",
+    "R23",
+    "R24",
+    "R26"
+   ]
+  },
+  "h020": {
+   "comparison": "bytes",
+   "in": "2f0b846c1c4ebf5c4145fc57180eed2b37df4ec81a3808153a9840c72b354061",
+   "note": "randomised run on five slots",
+   "out": "49935e649daf788fc71d9ea14b65603dac6b002a18f77bba4606ffb2eb55c69e",
+   "rids": [
+    "R12",
+    "R13",
+    "R17",
+    "R18",
+    "R19",
+    "R23",
+    "R24",
+    "R26"
+   ]
+  },
+  "h021": {
+   "comparison": "bytes",
+   "in": "b124956e2471266f236f3d6bb9e91100c9d1d099e0a3ed01b03b7ef6304fb3fb",
+   "note": "H-21 the stop where a cancel would free a slot for another DAG's ready job; none starts at the stop",
+   "out": "41e1949b33793d0efb235ba2671df30b5072691027106e0e5374d1367ba2cf1f",
+   "rids": [
+    "R7",
+    "R14",
+    "R23",
+    "R24"
+   ]
+  }
+ },
+ "load": {
+  "cases": [
+   "h012"
+  ],
+  "durationS": 540
+ },
+ "traps": {
+  "trap10-B1": {
+   "cases": [
+    "h004",
+    "h007",
+    "h013",
+    "h018",
+    "h019",
+    "s03"
+   ],
+   "mutants": [
+    "M10-B1c",
+    "M10-B1n"
+   ],
+   "stack": "both"
+  },
+  "trap10-B10": {
+   "cases": [
+    "h001",
+    "h002",
+    "h003",
+    "h004",
+    "h005",
+    "h006",
+    "h007",
+    "h008",
+    "h009",
+    "h010",
+    "h011",
+    "h012",
+    "h013",
+    "h014",
+    "h015",
+    "h017",
+    "h018",
+    "h019",
+    "h020",
+    "h021",
+    "s01",
+    "s02",
+    "s03",
+    "s04"
+   ],
+   "mutants": [
+    "M10-B10c",
+    "M10-B10n"
+   ],
+   "stack": "both"
+  },
+  "trap10-B11": {
+   "cases": [
+    "h015"
+   ],
+   "mutants": [
+    "M10-B11c",
+    "M10-B11n"
+   ],
+   "stack": "both"
+  },
+  "trap10-B12": {
+   "cases": [
+    "h003",
+    "h004",
+    "h005",
+    "h006",
+    "h008",
+    "h013",
+    "h018",
+    "h019",
+    "h020",
+    "s03"
+   ],
+   "mutants": [
+    "M10-B12c",
+    "M10-B12n"
+   ],
+   "stack": "both"
+  },
+  "trap10-B13": {
+   "cases": [
+    "h021"
+   ],
+   "mutants": [
+    "M10-B13c",
+    "M10-B13n"
+   ],
+   "stack": "both"
+  },
+  "trap10-B2": {
+   "cases": [
+    "h006",
+    "h019"
+   ],
+   "mutants": [
+    "M10-B2c",
+    "M10-B2n"
+   ],
+   "stack": "both"
+  },
+  "trap10-B3": {
+   "cases": [
+    "h003",
+    "h012",
+    "h018",
+    "h019",
+    "s02"
+   ],
+   "mutants": [
+    "M10-B3c",
+    "M10-B3n"
+   ],
+   "stack": "both"
+  },
+  "trap10-B4": {
+   "cases": [
+    "h003",
+    "h019",
+    "h020"
+   ],
+   "mutants": [
+    "M10-B4c",
+    "M10-B4n"
+   ],
+   "stack": "both"
+  },
+  "trap10-B5": {
+   "cases": [
+    "h001"
+   ],
+   "mutants": [
+    "M10-B5c",
+    "M10-B5n"
+   ],
+   "stack": "both"
+  },
+  "trap10-B6": {
+   "cases": [
+    "h007",
+    "h008",
+    "h011",
+    "h012",
+    "h014",
+    "h017",
+    "h018",
+    "h019",
+    "h021",
+    "s04"
+   ],
+   "mutants": [
+    "M10-B6c",
+    "M10-B6n"
+   ],
+   "stack": "both"
+  },
+  "trap10-B7": {
+   "cases": [
+    "h005",
+    "h018",
+    "h019",
+    "h020"
+   ],
+   "mutants": [
+    "M10-B7c",
+    "M10-B7n"
+   ],
+   "stack": "both"
+  },
+  "trap10-B8": {
+   "cases": [
+    "h001"
+   ],
+   "mutants": [
+    "M10-B8c",
+    "M10-B8n"
+   ],
+   "stack": "both"
+  },
+  "trap10-B9": {
+   "cases": [
+    "h004",
+    "h005",
+    "h006",
+    "h018",
+    "h020"
+   ],
+   "mutants": [
+    "M10-B9c",
+    "M10-B9n"
+   ],
+   "stack": "both"
+  },
+  "trap10-C1": {
+   "cases": [
+    "h007",
+    "h018",
+    "h019"
+   ],
+   "mutants": [
+    "M10-C1"
+   ],
+   "stack": "csharp"
+  },
+  "trap10-C2": {
+   "cases": [
+    "h011"
+   ],
+   "mutants": [
+    "M10-C2"
+   ],
+   "stack": "csharp"
+  },
+  "trap10-C3": {
+   "cases": [
+    "h008"
+   ],
+   "mutants": [
+    "M10-C3"
+   ],
+   "stack": "csharp"
+  },
+  "trap10-C4": {
+   "cases": [
+    "h002",
+    "h003",
+    "h004",
+    "h006",
+    "h007",
+    "h010",
+    "h012",
+    "h013",
+    "h014",
+    "h015",
+    "h019",
+    "s02",
+    "s03"
+   ],
+   "mutants": [
+    "M10-C4"
+   ],
+   "stack": "csharp"
+  },
+  "trap10-C5": {
+   "cases": [
+    "h001",
+    "h002",
+    "h003",
+    "h004",
+    "h005",
+    "h006",
+    "h007",
+    "h008",
+    "h009",
+    "h010",
+    "h011",
+    "h013",
+    "h014",
+    "h015",
+    "h017",
+    "h018",
+    "h019",
+    "h020",
+    "h021",
+    "s01",
+    "s03"
+   ],
+   "mutants": [
+    "M10-C5"
+   ],
+   "stack": "csharp"
+  },
+  "trap10-C6": {
+   "cases": [
+    "h009"
+   ],
+   "mutants": [
+    "M10-C6"
+   ],
+   "stack": "csharp"
+  },
+  "trap10-C7": {
+   "cases": [
+    "h001",
+    "h002",
+    "h003",
+    "h004",
+    "h005",
+    "h006",
+    "h007",
+    "h008",
+    "h009",
+    "h010",
+    "h011",
+    "h012",
+    "h013",
+    "h014",
+    "h015",
+    "h016",
+    "h017",
+    "h018",
+    "h019",
+    "h020",
+    "h021",
+    "s01",
+    "s02",
+    "s03",
+    "s04"
+   ],
+   "mutants": [
+    "M10-C7"
+   ],
+   "stack": "csharp"
+  },
+  "trap10-C8": {
+   "cases": [
+    "h006"
+   ],
+   "mutants": [
+    "M10-C8"
+   ],
+   "stack": "csharp"
+  },
+  "trap10-T1": {
+   "cases": [
+    "h008"
+   ],
+   "mutants": [
+    "M10-T1"
+   ],
+   "stack": "node"
+  },
+  "trap10-T2": {
+   "cases": [
+    "h011"
+   ],
+   "mutants": [
+    "M10-T2"
+   ],
+   "stack": "node"
+  },
+  "trap10-T3": {
+   "cases": [
+    "h001",
+    "s04"
+   ],
+   "mutants": [
+    "M10-T3"
+   ],
+   "stack": "node"
+  },
+  "trap10-T4": {
+   "cases": [
+    "h001",
+    "h002",
+    "h003",
+    "h004",
+    "h005",
+    "h006",
+    "h007",
+    "h008",
+    "h009",
+    "h010",
+    "h011",
+    "h013",
+    "h014",
+    "h015",
+    "h017",
+    "h018",
+    "h019",
+    "h020",
+    "h021",
+    "s01",
+    "s03"
+   ],
+   "mutants": [
+    "M10-T4"
+   ],
+   "stack": "node"
+  },
+  "trap10-T5": {
+   "cases": [
+    "h001",
+    "h002",
+    "h003",
+    "h004",
+    "h005",
+    "h006",
+    "h007",
+    "h009",
+    "h010",
+    "h012",
+    "h017",
+    "h018",
+    "h019",
+    "h020",
+    "s02",
+    "s03"
+   ],
+   "mutants": [
+    "M10-T5"
+   ],
+   "stack": "node"
+  },
+  "trap10-T6": {
+   "cases": [
+    "h001",
+    "h002",
+    "h003",
+    "h004",
+    "h005",
+    "h006",
+    "h007",
+    "h009",
+    "h010",
+    "h011",
+    "h012",
+    "h013",
+    "h014",
+    "h015",
+    "h017",
+    "h018",
+    "h019",
+    "h020",
+    "h021",
+    "s01",
+    "s02",
+    "s03",
+    "s04"
+   ],
+   "mutants": [
+    "M10-T6"
+   ],
+   "stack": "node"
+  },
+  "trap10-T7": {
+   "cases": [
+    "h010",
+    "h011",
+    "h012"
+   ],
+   "mutants": [
+    "M10-T7"
+   ],
+   "stack": "node"
+  },
+  "trap10-T8": {
+   "cases": [
+    "h010",
+    "h012"
+   ],
+   "mutants": [
+    "M10-T8"
+   ],
+   "stack": "node"
+  }
+ },
+ "witnesses": {
+  "M10-B10c": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap10-B10"
+  },
+  "M10-B10n": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap10-B10"
+  },
+  "M10-B11c": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap10-B11"
+  },
+  "M10-B11n": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap10-B11"
+  },
+  "M10-B12c": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap10-B12"
+  },
+  "M10-B12n": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap10-B12"
+  },
+  "M10-B13c": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap10-B13"
+  },
+  "M10-B13n": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap10-B13"
+  },
+  "M10-B1c": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap10-B1"
+  },
+  "M10-B1n": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap10-B1"
+  },
+  "M10-B2c": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap10-B2"
+  },
+  "M10-B2n": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap10-B2"
+  },
+  "M10-B3c": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap10-B3"
+  },
+  "M10-B3n": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap10-B3"
+  },
+  "M10-B4c": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap10-B4"
+  },
+  "M10-B4n": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap10-B4"
+  },
+  "M10-B5c": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap10-B5"
+  },
+  "M10-B5n": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap10-B5"
+  },
+  "M10-B6c": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap10-B6"
+  },
+  "M10-B6n": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap10-B6"
+  },
+  "M10-B7c": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap10-B7"
+  },
+  "M10-B7n": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap10-B7"
+  },
+  "M10-B8c": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap10-B8"
+  },
+  "M10-B8n": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap10-B8"
+  },
+  "M10-B9c": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap10-B9"
+  },
+  "M10-B9n": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap10-B9"
+  },
+  "M10-C1": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap10-C1"
+  },
+  "M10-C2": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap10-C2"
+  },
+  "M10-C3": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap10-C3"
+  },
+  "M10-C4": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap10-C4"
+  },
+  "M10-C5": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap10-C5"
+  },
+  "M10-C6": {
+   "kind": "race",
+   "stack": "csharp",
+   "trap": "trap10-C6"
+  },
+  "M10-C7": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap10-C7"
+  },
+  "M10-C8": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap10-C8"
+  },
+  "M10-T1": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap10-T1"
+  },
+  "M10-T2": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap10-T2"
+  },
+  "M10-T3": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap10-T3"
+  },
+  "M10-T4": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap10-T4"
+  },
+  "M10-T5": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap10-T5"
+  },
+  "M10-T6": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap10-T6"
+  },
+  "M10-T7": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap10-T7"
+  },
+  "M10-T8": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap10-T8"
+  }
+ }
+}

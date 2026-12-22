@@ -1,0 +1,799 @@
+{
+ "caseCount": 21,
+ "cases": {
+  "h001": {
+   "comparison": "json",
+   "in": "127b50c5a5f848c20ba4311610e830f1601636cb27cac75bb3364cae1dce3c8c",
+   "note": "H-01 names are exact: case, spaces, near names",
+   "out": "c81410fd2f2aae27ad241be3c09417c993657f737e4a110eff569b65ba6c7371",
+   "rids": [
+    "R16",
+    "R20",
+    "R21",
+    "R23"
+   ]
+  },
+  "h002": {
+   "comparison": "json",
+   "in": "ea92cbbd86140e59c536f631bd02ea2bbb9aa3f048add30d8bfe0e8a50dd8910",
+   "note": "H-02 only the members of the tables exist, not inherited ones",
+   "out": "45570cd213f55e58855a6a598c113e2b336702aabcbfefcd12cd0522c20d9a4a",
+   "rids": [
+    "R4",
+    "R5",
+    "R16",
+    "R21",
+    "R23"
+   ]
+  },
+  "h003": {
+   "comparison": "json",
+   "in": "71db75e7ac0c82cacd11084cfcea79f476ebe717c677f5a42492aa4babf81fe9",
+   "note": "H-03 kinds: not-a-property, not-callable, read-only and their precedence",
+   "out": "f899ce9d09ee70aba19c9d8a54379e54a77d1bb67a6e1a21e1a64c229dc7eef4",
+   "rids": [
+    "R21",
+    "R22"
+   ]
+  },
+  "h004": {
+   "comparison": "json",
+   "in": "ea6e0d7fe740c278a2f78286731168e996a15d9092e8ea3f0fc2e484aeb949db",
+   "note": "H-04 arity and its precedence",
+   "out": "2ad1d8c516b4de5fae045e2ba25a26c20fba8652bf180b4cb6609f1f823d914b",
+   "rids": [
+    "R21",
+    "R22",
+    "R25"
+   ]
+  },
+  "h005": {
+   "comparison": "json",
+   "in": "068c1d94b7a4ecc476b2086651b6b9ef40dc6a84b94e2c711775a45af64e8ad9",
+   "note": "H-05 64-bit ids: exact in replies and as arguments, numbers and strings",
+   "out": "e6645792e4fc984056c3fe61245aa5ea3a2ad2276a2a9e61f1bda601858bd67d",
+   "rids": [
+    "R3",
+    "R6",
+    "R15",
+    "R26",
+    "R21"
+   ]
+  },
+  "h006": {
+   "comparison": "json",
+   "in": "79415167b0ca5dd646ffd1acb7473fc34cc0e9114d41842e2dc4e38841982576",
+   "note": "H-06 decimal strings: the grammar and nothing else; a rejected value changes nothing",
+   "out": "db809491d18cd6b6079b1f57753ba9c5f744b1cc972442eb7805ed9e7b451e89",
+   "rids": [
+    "R21",
+    "R27",
+    "R20"
+   ]
+  },
+  "h007": {
+   "comparison": "json",
+   "in": "2de1d3c34023111cc769325ec134ee6c2f6f4586763fcf92e03657f1d1a0f38e",
+   "note": "H-07 integer forms: numbers without a fraction and strings in the integer grammar only",
+   "out": "818a3b561e6f6e05b275cf878bff52f42d080dd74d472cc3266694d9ce9677c5",
+   "rids": [
+    "R21",
+    "R26"
+   ]
+  },
+  "h008": {
+   "comparison": "json",
+   "in": "8f6a2c98617c4c35856e9e94832dbf7649e1ac9b3f5dfffb086d8a5dc48d6c34",
+   "note": "H-08 null versus missing; no coercion between types",
+   "out": "c162a5e2c82210532f4108b6a592b35ad34f26e3227f7776e47a9577f3d692fe",
+   "rids": [
+    "R15",
+    "R25",
+    "R28",
+    "R21"
+   ]
+  },
+  "h009": {
+   "comparison": "json",
+   "in": "f1989fedebdc7174bd3235bc076251a6b99ba6513070c5c90b1caa515720ee19",
+   "note": "H-09 rounding half away from zero, both signs, all digit counts",
+   "out": "06e83e4972e93a6ccb0c90e4fb44fc3dc157422f56cccb1de4d84ab66b0720a0",
+   "rids": [
+    "R8",
+    "R21"
+   ]
+  },
+  "h010": {
+   "comparison": "json",
+   "in": "a1fbd7733521475bcad968d52623dab2421ae63a7e4db4bbd421aa744474f1cc",
+   "note": "H-10 decimal arithmetic is exact",
+   "out": "9459bc52e4cacabacf9381ae01f6797e4e5e452cd10c6dee2f6edd51931410da",
+   "rids": [
+    "R2",
+    "R18"
+   ]
+  },
+  "h011": {
+   "comparison": "json",
+   "in": "eb6fbcf283226f3aa5e477c8ce40ca0a8fab3964251bdf60d2411ea1cee0fa5b",
+   "note": "H-11 partial application: steps before the failing one stay, the failing one and the rest do not run",
+   "out": "7ad90fae76eecf44ea7907e76290e0245b46d3bf546915a9a6e5329fb3d42036",
+   "rids": [
+    "R20",
+    "R21",
+    "R22"
+   ]
+  },
+  "h012": {
+   "comparison": "json",
+   "in": "002cd34a23f6c45b3e9d84dbe7792d04b36016df6ef5c15401eb35a33630b5a7",
+   "note": "H-12 operation failures and the state they leave",
+   "out": "a2493f9bc808dfff0a5228e1246dea8406f27e1d53bdae0e12f38cf52142696a",
+   "rids": [
+    "R4",
+    "R20",
+    "R21"
+   ]
+  },
+  "h013": {
+   "comparison": "json",
+   "in": "7a1f72a8adb84471bd7a77ea2cf09a7759f2e3f32204ff7e2dada9b1fc909609",
+   "note": "H-13 tokens: read-back returns the first body unchanged; unknown tokens; distinctness; failed rules give none",
+   "out": "61eb7dd632ce3a9e613ec01250fc0cb9b87ab45f373a8b7e4e2d570c1074b9b6",
+   "rids": [
+    "R19",
+    "R20",
+    "R24"
+   ]
+  },
+  "h014": {
+   "comparison": "json+relational",
+   "in": "abac055e1025a8d44019753b879bc6ca4ed43c96baeed16a7d2341d8412d003d",
+   "note": "H-14 eight clients increment one counter at the same instant; whole rules; distinct tokens",
+   "out": "e5194243cd3462297bd6d10a3a683def79aef8f3546845538675cacc1ae3951c",
+   "rids": [
+    "R29",
+    "R19",
+    "R24"
+   ]
+  },
+  "h015": {
+   "comparison": "json",
+   "in": "c1df9bd6b5de23c733ed362762eb94dde7937de8144915c89a0bc9cb2477b5e5",
+   "note": "H-15 load (scaled): four connections, 50-step rules, exact final count",
+   "out": "16d4da6cfbf02e3321c429e88a1e2577d8efa751ae8ce5f7e6378c3f68c930ef",
+   "rids": [
+    "R29",
+    "R33",
+    "R35"
+   ]
+  },
+  "h016": {
+   "comparison": "bytes",
+   "in": "ddf7712a07bc810fc0f8d653fb7baeaa8409c74eed13220a8bc70b8d404343fc",
+   "note": "H-16 lifecycle: TERM with idle connections open",
+   "out": "0be86ed8c2414ac78d169270f2cd3e0ea7af72255d2405c15b6c48edac0071ae",
+   "rids": [
+    "R10",
+    "R11"
+   ]
+  },
+  "h017": {
+   "comparison": "bytes",
+   "in": "c0d38ff008bcde18d2c504500e0d21c32b4588767bb2b17a2a0d071f9319af9a",
+   "note": "H-16 lifecycle: TERM with no request",
+   "out": "99ca9c4c8d449f4b8a6ac4520d97b7f4c476b7c319ee9aa2b686d6e8f792bac9",
+   "rids": [
+    "R10",
+    "R11"
+   ]
+  },
+  "h018": {
+   "comparison": "bytes",
+   "in": "e077f8861daef83ae6565c9901a4b58e85b4f22ee50157013e37837d1d41a685",
+   "note": "H-16 lifecycle: TERM shortly after a reply, connection kept",
+   "out": "b0e728ae348beeecc6734577a6210c438b81f083c7f01ca4924b7d65126278a9",
+   "rids": [
+    "R10",
+    "R11",
+    "R12"
+   ]
+  },
+  "h019": {
+   "comparison": "json",
+   "in": "94346bcf385c3f51a594f45eceed7f3db4b2d1bd439b0d6d40949b427b0a9101",
+   "note": "H-17 GET /objects/<name> for all five objects, exact bodies",
+   "out": "2ed9807ff68bf61cd10fae3250a7b3ef8dc87bf0c2c001cae86193ca9e011cd4",
+   "rids": [
+    "R6",
+    "R15",
+    "R23"
+   ]
+  },
+  "h020": {
+   "comparison": "json",
+   "in": "a448147d85ef5fa218da86c2ff3332b066184c526bda11506ddad31c984a829a",
+   "note": "H-18 names(), reset on both types, state that stays after reset",
+   "out": "4d8bd59cf05fa2cdf9ed6210c00f5f60f79f230322e0c66ca96f10449405cc3c",
+   "rids": [
+    "R4",
+    "R5"
+   ]
+  },
+  "h021": {
+   "comparison": "json",
+   "in": "62168846e109e90f5634019fb29b9c8b5c498b9f348315d7c7eb365f5e2e6cae",
+   "note": "rules of many steps: results in order, one per step, mixed object types",
+   "out": "92af6ee573353494aa8bf10a1ab7817aa5189c386093b80744167d24ad85ac4b",
+   "rids": [
+    "R17",
+    "R18",
+    "R19"
+   ]
+  }
+ },
+ "load": {
+  "cases": [
+   "h015"
+  ],
+  "durationS": 540
+ },
+ "traps": {
+  "trap04-B1": {
+   "cases": [
+    "h008"
+   ],
+   "mutants": [
+    "M04-B1c",
+    "M04-B1n"
+   ],
+   "stack": "both"
+  },
+  "trap04-B2": {
+   "cases": [
+    "h003",
+    "h005",
+    "h006",
+    "h011",
+    "h012",
+    "h013",
+    "s03"
+   ],
+   "mutants": [
+    "M04-B2c",
+    "M04-B2n"
+   ],
+   "stack": "both"
+  },
+  "trap04-B3": {
+   "cases": [
+    "h003",
+    "h004"
+   ],
+   "mutants": [
+    "M04-B3c",
+    "M04-B3n"
+   ],
+   "stack": "both"
+  },
+  "trap04-B4": {
+   "cases": [
+    "h001"
+   ],
+   "mutants": [
+    "M04-B4c",
+    "M04-B4n"
+   ],
+   "stack": "both"
+  },
+  "trap04-B5": {
+   "cases": [
+    "h001",
+    "h002",
+    "h003",
+    "h004",
+    "h005",
+    "h006",
+    "h007",
+    "h008",
+    "h009",
+    "h011",
+    "h012",
+    "h013",
+    "h020",
+    "s03"
+   ],
+   "mutants": [
+    "M04-B5c",
+    "M04-B5n"
+   ],
+   "stack": "both"
+  },
+  "trap04-B6": {
+   "cases": [
+    "h001",
+    "h002",
+    "h003",
+    "h004",
+    "h005",
+    "h006",
+    "h007",
+    "h008",
+    "h009",
+    "h011",
+    "h012",
+    "h013",
+    "h020",
+    "s03"
+   ],
+   "mutants": [
+    "M04-B6c",
+    "M04-B6n"
+   ],
+   "stack": "both"
+  },
+  "trap04-B7": {
+   "cases": [
+    "h001",
+    "h002",
+    "h003",
+    "h004",
+    "h005",
+    "h006",
+    "h007",
+    "h008",
+    "h009",
+    "h011",
+    "h012",
+    "h013",
+    "h020",
+    "s03"
+   ],
+   "mutants": [
+    "M04-B7c",
+    "M04-B7n"
+   ],
+   "stack": "both"
+  },
+  "trap04-B8": {
+   "cases": [
+    "h013",
+    "h014",
+    "s02"
+   ],
+   "mutants": [
+    "M04-B8c",
+    "M04-B8n"
+   ],
+   "stack": "both"
+  },
+  "trap04-B9": {
+   "cases": [
+    "h009",
+    "h012"
+   ],
+   "mutants": [
+    "M04-B9c",
+    "M04-B9n"
+   ],
+   "stack": "both"
+  },
+  "trap04-C1": {
+   "cases": [
+    "h006",
+    "h009",
+    "h010"
+   ],
+   "mutants": [
+    "M04-C1"
+   ],
+   "stack": "csharp"
+  },
+  "trap04-C2": {
+   "cases": [
+    "h009"
+   ],
+   "mutants": [
+    "M04-C2"
+   ],
+   "stack": "csharp"
+  },
+  "trap04-C3": {
+   "cases": [
+    "h002"
+   ],
+   "mutants": [
+    "M04-C3"
+   ],
+   "stack": "csharp"
+  },
+  "trap04-C4": {
+   "cases": [
+    "h003",
+    "h006",
+    "h010",
+    "h011",
+    "h012",
+    "h013"
+   ],
+   "mutants": [
+    "M04-C4"
+   ],
+   "stack": "csharp"
+  },
+  "trap04-C5": {
+   "cases": [
+    "h006",
+    "h007"
+   ],
+   "mutants": [
+    "M04-C5"
+   ],
+   "stack": "csharp"
+  },
+  "trap04-C6": {
+   "cases": [
+    "h014",
+    "s04"
+   ],
+   "mutants": [
+    "M04-C6"
+   ],
+   "stack": "csharp"
+  },
+  "trap04-C7": {
+   "cases": [
+    "h001",
+    "h002",
+    "h004",
+    "h005",
+    "h007",
+    "h008",
+    "h011",
+    "h012",
+    "h013",
+    "h014",
+    "h015",
+    "h019",
+    "h020",
+    "h021",
+    "s01",
+    "s02",
+    "s03",
+    "s04"
+   ],
+   "mutants": [
+    "M04-C7"
+   ],
+   "stack": "csharp"
+  },
+  "trap04-C8": {
+   "cases": [
+    "h006"
+   ],
+   "mutants": [
+    "M04-C8"
+   ],
+   "stack": "csharp"
+  },
+  "trap04-C9": {
+   "cases": [
+    "h005",
+    "h009",
+    "h011",
+    "h012",
+    "s03"
+   ],
+   "mutants": [
+    "M04-C9"
+   ],
+   "stack": "csharp"
+  },
+  "trap04-T1": {
+   "cases": [
+    "h005",
+    "h007"
+   ],
+   "mutants": [
+    "M04-T1"
+   ],
+   "stack": "node"
+  },
+  "trap04-T2": {
+   "cases": [
+    "h009"
+   ],
+   "mutants": [
+    "M04-T2"
+   ],
+   "stack": "node"
+  },
+  "trap04-T3": {
+   "cases": [
+    "h009",
+    "h010"
+   ],
+   "mutants": [
+    "M04-T3"
+   ],
+   "stack": "node"
+  },
+  "trap04-T4": {
+   "cases": [
+    "h002"
+   ],
+   "mutants": [
+    "M04-T4"
+   ],
+   "stack": "node"
+  },
+  "trap04-T5": {
+   "cases": [
+    "h006",
+    "h007"
+   ],
+   "mutants": [
+    "M04-T5"
+   ],
+   "stack": "node"
+  },
+  "trap04-T6": {
+   "cases": [
+    "h002",
+    "h004",
+    "h005",
+    "h007",
+    "h008",
+    "h011",
+    "h012",
+    "h013",
+    "h014",
+    "h015",
+    "h019",
+    "h020",
+    "h021",
+    "s01",
+    "s02",
+    "s03",
+    "s04"
+   ],
+   "mutants": [
+    "M04-T6"
+   ],
+   "stack": "node"
+  },
+  "trap04-T7": {
+   "cases": [
+    "h001",
+    "h002",
+    "h003",
+    "h004",
+    "h005",
+    "h006",
+    "h007",
+    "h008",
+    "h009",
+    "h010",
+    "h011",
+    "h012",
+    "h013",
+    "h014",
+    "h015",
+    "h016",
+    "h017",
+    "h018",
+    "h019",
+    "h020",
+    "h021",
+    "s01",
+    "s02",
+    "s03",
+    "s04"
+   ],
+   "mutants": [
+    "M04-T7"
+   ],
+   "stack": "node"
+  },
+  "trap04-T8": {
+   "cases": [
+    "h008"
+   ],
+   "mutants": [
+    "M04-T8"
+   ],
+   "stack": "node"
+  },
+  "trap04-T9": {
+   "cases": [
+    "h014"
+   ],
+   "mutants": [
+    "M04-T9"
+   ],
+   "stack": "node"
+  }
+ },
+ "witnesses": {
+  "M04-B1c": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap04-B1"
+  },
+  "M04-B1n": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap04-B1"
+  },
+  "M04-B2c": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap04-B2"
+  },
+  "M04-B2n": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap04-B2"
+  },
+  "M04-B3c": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap04-B3"
+  },
+  "M04-B3n": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap04-B3"
+  },
+  "M04-B4c": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap04-B4"
+  },
+  "M04-B4n": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap04-B4"
+  },
+  "M04-B5c": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap04-B5"
+  },
+  "M04-B5n": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap04-B5"
+  },
+  "M04-B6c": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap04-B6"
+  },
+  "M04-B6n": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap04-B6"
+  },
+  "M04-B7c": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap04-B7"
+  },
+  "M04-B7n": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap04-B7"
+  },
+  "M04-B8c": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap04-B8"
+  },
+  "M04-B8n": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap04-B8"
+  },
+  "M04-B9c": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap04-B9"
+  },
+  "M04-B9n": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap04-B9"
+  },
+  "M04-C1": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap04-C1"
+  },
+  "M04-C2": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap04-C2"
+  },
+  "M04-C3": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap04-C3"
+  },
+  "M04-C4": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap04-C4"
+  },
+  "M04-C5": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap04-C5"
+  },
+  "M04-C6": {
+   "kind": "race",
+   "stack": "csharp",
+   "trap": "trap04-C6"
+  },
+  "M04-C7": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap04-C7"
+  },
+  "M04-C8": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap04-C8"
+  },
+  "M04-C9": {
+   "kind": "deterministic",
+   "stack": "csharp",
+   "trap": "trap04-C9"
+  },
+  "M04-T1": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap04-T1"
+  },
+  "M04-T2": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap04-T2"
+  },
+  "M04-T3": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap04-T3"
+  },
+  "M04-T4": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap04-T4"
+  },
+  "M04-T5": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap04-T5"
+  },
+  "M04-T6": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap04-T6"
+  },
+  "M04-T7": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap04-T7"
+  },
+  "M04-T8": {
+   "kind": "deterministic",
+   "stack": "node",
+   "trap": "trap04-T8"
+  },
+  "M04-T9": {
+   "kind": "race",
+   "stack": "node",
+   "trap": "trap04-T9"
+  }
+ }
+}
